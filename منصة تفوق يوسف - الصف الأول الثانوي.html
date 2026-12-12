@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تفوق يوسف — الصف الأول الثانوي (الترم الأول)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .ltr-font {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* ألوان الاختيارات المطلوبة بدقة */
+    .opt-green {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+    .opt-green .opt-letter {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+    }
+    .opt-red {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .opt-red .opt-letter {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+    }
+    .opt-blue {
+      background-color: #dbeafe !important;
+      border-color: #2563eb !important;
+      color: #1e3a8a !important;
+    }
+    .opt-blue .opt-letter {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+    /* وضع التسميع */
+    .recite-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+    .recite-blur.revealed {
+      filter: blur(0px);
+      user-select: auto;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- الرأس العلوي المتدرج -->
+  <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-indigo-950 text-white px-4 py-5 shadow-md">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="bg-blue-800/80 border border-blue-400/30 text-blue-100 text-xs font-extrabold px-3 py-1 rounded-full">
+          🎓 الصف الأول الثانوي • الترم الأول (خطة الـ 35 يوماً)
+        </span>
+        <div class="flex items-center gap-2">
+          <span id="xp-badge" class="bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold px-3 py-1 rounded-full">
+            ⚡ 0 XP
+          </span>
+          <span class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">
+            ⏳ متبقي 35 يوماً
+          </span>
+        </div>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-black tracking-tight">
+        منصة تفوق يوسف — التأسيس والمراجعة وبنك التريكات
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-200 mt-1">
+        مُصممة خصيصاً لـ <strong>يوسف</strong> لسبق الدروس والتفوق في كل حصة • تعمل بالكامل بدون إنترنت (Offline)
+      </p>
+    </div>
+  </header>
+
+  <!-- شريط التنقل العلوي الثابت (Sticky Navigation) -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-4xl mx-auto px-2 sm:px-4 py-2">
+      <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button id="nav-home" onclick="switchTab('home')"
+          class="nav-btn py-2 px-1 rounded-lg text-[11px] sm:text-sm font-extrabold bg-blue-700 text-white shadow-xs transition leading-tight">
+          🏠 الرئيسية والجدول
+        </button>
+        <button id="nav-review" onclick="switchTab('review')"
+          class="nav-btn py-2 px-1 rounded-lg text-[11px] sm:text-sm font-extrabold text-slate-700 hover:text-slate-900 transition leading-tight">
+          📖 المراجعة والقواعد
+        </button>
+        <button id="nav-quiz" onclick="switchTab('quiz')"
+          class="nav-btn py-2 px-1 rounded-lg text-[11px] sm:text-sm font-extrabold text-slate-700 hover:text-slate-900 transition leading-tight">
+          🎯 بنك التريكات (90)
+        </button>
+        <button id="nav-report" onclick="switchTab('report')"
+          class="nav-btn py-2 px-1 rounded-lg text-[11px] sm:text-sm font-extrabold text-slate-700 hover:text-slate-900 transition leading-tight">
+          📊 التقرير والضعف
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 space-y-5">
+
+    <!-- ==================== 1. الشاشة الرئيسية وجدول الدروس ==================== -->
+    <section id="view-home" class="space-y-5">
+
+      <!-- بطاقة ترحيبية وتقدم عام -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">أهلاً يا بطل، يوسف 👋</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+              القاعدة الذهبية: راجع القاعدة في 5 دقائق قبل الحصة، وحل تريكات النظام الجديد، وهتكون أسرع إجابة في الدرس!
+            </p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2 text-center shrink-0">
+            <div class="text-[11px] font-bold text-blue-700">الإنجاز العام للمنصة</div>
+            <div id="overall-percent" class="text-xl font-black text-blue-900">0%</div>
+          </div>
+        </div>
+        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+          <div id="overall-bar" class="bg-gradient-to-l from-blue-600 to-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- التنبيه الذكي وضبط المنبه اليومي -->
+      <div class="bg-gradient-to-l from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full animate-pulse">🔔 المطلوب منك الآن</span>
+              <span id="smart-day-label" class="text-xs font-extrabold text-amber-900"></span>
+            </div>
+            <p id="smart-alert-text" class="text-sm sm:text-base font-extrabold text-slate-900"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input type="time" id="alarm-time-input" value="20:30"
+              class="bg-white border-2 border-amber-400 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-800" />
+            <button onclick="saveDailyAlarm()" id="alarm-btn"
+              class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition active:scale-95">
+              ⏰ تفعيل المنبه اليومي
+            </button>
+            <button onclick="playBeepSound()" title="تجربة صوت المنبه"
+              class="bg-white hover:bg-amber-100 text-amber-900 border border-amber-400 text-xs font-extrabold px-2.5 py-2 rounded-xl transition">
+              🔊
+            </button>
+          </div>
+        </div>
+        <div id="alarm-status-msg" class="hidden mt-2 text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-lg px-3 py-1.5"></div>
+      </div>
+
+      <!-- جدول الدروس الأسبوعي التفاعلي (مفتوح كل الأيام من الآن) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">📅 جدول دروسك الأسبوعي ومهام التحضير</h3>
+            <p class="text-xs text-slate-500 font-semibold">مفتوح بالكامل من الآن — اختر أي يوم لتذاكره مسبقاً وتسبق الحصة!</p>
+          </div>
+          <span id="day-tasks-counter" class="bg-blue-100 text-blue-900 text-xs font-extrabold px-3 py-1 rounded-full">
+            0 / 0 مهام مكتملة
+          </span>
+        </div>
+
+        <!-- أزرار أيام الأسبوع -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="days-tabs"></div>
+
+        <!-- تفاصيل دروس اليوم المختار + المهام -->
+        <div id="day-schedule-content" class="space-y-3"></div>
+      </div>
+
+      <!-- قسم سفلي: مهام ومراجعات إضافية لوقت الفراغ -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">📚 مهام ومراجعات إضافية لوقت الفراغ</h3>
+            <p class="text-xs text-slate-500 font-semibold">لو خلصت واجباتك أو فاضي 10 دقائق، ادخل فوراً راجع أو حل تريكات أي مادة:</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="extra-quick-cards"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. المراجعة المركزة والقواعد ==================== -->
+    <section id="view-review" class="hidden space-y-4">
+
+      <!-- شريط أدوات المراجعة ووضع التسميع -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+          <button id="btn-recite" onclick="toggleReciteMode()"
+            class="flex items-center justify-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition active:scale-95">
+            <span id="recite-icon">🙈</span>
+            <span id="recite-label">وضع التسميع (إخفاء القواعد والمعاني)</span>
+          </button>
+          <div class="relative flex-1">
+            <input id="review-search" type="text" oninput="renderReviewContent()"
+              placeholder="ابحث عن قاعدة، كلمة، قانون، مصطلح..."
+              class="w-full bg-slate-50 border-2 border-slate-200 focus:border-blue-600 focus:bg-white focus:outline-hidden rounded-xl py-2 pr-9 pl-4 text-xs sm:text-sm font-bold text-slate-800" />
+            <span class="absolute right-3 top-2.5 text-slate-400 text-sm">🔍</span>
+          </div>
+        </div>
+
+        <!-- فلتر المواد -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="review-subject-pills"></div>
+
+        <!-- فلتر الأقسام الفرعية -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="review-subtopic-pills"></div>
+      </div>
+
+      <!-- تنبيه وضع التسميع -->
+      <div id="recite-banner" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-3 text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+        <span>🙈 <strong>وضع التسميع مُفعّل:</strong> اضغط على أي جزء مغطى لإظهاره والتأكد من حفظك!</span>
+        <button onclick="revealAllReview()" class="bg-amber-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shrink-0">إظهار الكل مؤقتاً</button>
+      </div>
+
+      <!-- حاوية بطاقات المراجعة -->
+      <div id="review-cards-container" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ==================== 3. بنك الأسئلة والتريكات (90 سؤالاً) ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+
+      <!-- لوحة التحكم والعدادات -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="q-stat-solved" class="bg-slate-100 text-slate-800 border border-slate-300 text-xs font-extrabold px-2.5 py-1 rounded-full">
+              تم الحل: 0 / 90
+            </span>
+            <span id="q-stat-correct" class="bg-green-100 text-green-900 border border-green-500 text-xs font-extrabold px-2.5 py-1 rounded-full">
+              صحيح: 0
+            </span>
+            <span id="q-stat-wrong" class="bg-red-100 text-red-900 border border-red-500 text-xs font-extrabold px-2.5 py-1 rounded-full">
+              خطأ: 0
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="startRandomChallenge()"
+              class="bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-xs transition active:scale-95">
+              ⚡ تحدي عشوائي (15 سؤالاً)
+            </button>
+            <button onclick="openResetModal()"
+              class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl transition active:scale-95">
+              إعادة ضبط الكل
+            </button>
+          </div>
+        </div>
+
+        <!-- دليل الألوان -->
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span>دليل التصحيح الفوري:</span>
+          <span class="bg-green-100 text-green-900 border border-green-500 px-2 py-0.5 rounded">الأخضر: إجابتك صحيحة</span>
+          <span class="bg-red-100 text-red-900 border border-red-500 px-2 py-0.5 rounded">الأحمر: إجابتك خاطئة</span>
+          <span class="bg-blue-100 text-blue-900 border border-blue-500 px-2 py-0.5 rounded">الأزرق: الإجابة الصحيحة</span>
+        </div>
+
+        <!-- فلترة الأسئلة حسب المادة -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="quiz-subject-pills"></div>
+      </div>
+
+      <!-- حاوية الأسئلة -->
+      <div id="quiz-questions-container" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ==================== 4. التقرير النهائي ونقاط الضعف ==================== -->
+    <section id="view-report" class="hidden space-y-5">
+      <div id="report-content" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تأكيد إعادة الضبط -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 text-center">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl font-black">!</div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">إعادة ضبط إجابات الأسئلة؟</h3>
+      <p class="text-sm text-slate-600 mb-5">سيتم مسح إجاباتك الحالية في بنك التريكات للبدء من جديد (مع الاحتفاظ بتقدم جدول الدروس).</p>
+      <div class="flex gap-2.5">
+        <button onclick="confirmReset()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، ابدأ من جديد
+        </button>
+        <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. قاعدة بيانات جدول الدروس الأسبوعي الحقيقي ليوسف ====================
+    const weeklySchedule = [
+      {
+        dayKey: "sat",
+        dayName: "السبت",
+        lessons: [
+          { subject: "اللغة العربية", time: "5:00 - 6:00 م", color: "emerald", subjectId: "arabic" },
+          { subject: "الرياضيات", time: "6:00 - 8:00 م", color: "blue", subjectId: "math" }
+        ],
+        tasks: [
+          { id: "sat_1", text: "تحضير 15 دقيقة قبل الحصة: قراءة قواعد كان التامة والناقصة وكاد وأخواتها", targetSub: "arabic" },
+          { id: "sat_2", text: "مراجعة قوانين حساب المثلثات (جا، جتا، ظا وإشارات الأرباع) قبل درس الرياضة", targetSub: "math" },
+          { id: "sat_3", text: "بعد العودة (9:30 م): حل واجب العربي والرياضة بالكامل + 10 أسئلة تريكات", targetSub: "math" }
+        ]
+      },
+      {
+        dayKey: "sun",
+        dayName: "الأحد",
+        lessons: [
+          { subject: "التاريخ", time: "4:00 - 5:00 م", color: "amber", subjectId: "history" },
+          { subject: "العلوم المتكاملة", time: "5:00 - 6:00 م", color: "cyan", subjectId: "science" },
+          { subject: "اللغة الفرنسية", time: "7:30 - 8:30 م", color: "indigo", subjectId: "french" }
+        ],
+        tasks: [
+          { id: "sun_1", text: "تحضير فرنساوي (مهم جداً): حفظ أيام الأسبوع والشهور والألوان قبل الحصة لسبق الجميع", targetSub: "french" },
+          { id: "sun_2", text: "مراجعة خصائص الماء الفيزيائية والكيميائية (الرابطة الهيدروجينية والكثافة الشاذة)", targetSub: "science" },
+          { id: "sun_3", text: "بعد العودة (9:45 م): حل واجب العلوم والتاريخ + تحضير فلسفة وإنجليزي الغد", targetSub: "history" }
+        ]
+      },
+      {
+        dayKey: "mon",
+        dayName: "الإثنين",
+        lessons: [
+          { subject: "الفلسفة والمنطق", time: "4:00 - 5:00 م", color: "purple", subjectId: "philosophy" },
+          { subject: "اللغة الإنجليزية", time: "5:30 - 6:30 م", color: "rose", subjectId: "english" }
+        ],
+        tasks: [
+          { id: "mon_1", text: "مراجعة أساليب التفكير وأخطاء التفكير + الاستغراق في القضايا المنطقية", targetSub: "philosophy" },
+          { id: "mon_2", text: "تسميع كلمات ومتلازمات الوحدة في الإنجليزي + مراجعة Past Simple & Continuous", targetSub: "english" },
+          { id: "mon_3", text: "بعد العودة (8:00 م): إنهاء واجب الفلسفة والإنجليزي + جلسة تأسيس نحو وبلاغة", targetSub: "arabic" }
+        ]
+      },
+      {
+        dayKey: "tue",
+        dayName: "الثلاثاء",
+        lessons: [
+          { subject: "اللغة العربية", time: "5:00 - 6:00 م", color: "emerald", subjectId: "arabic" },
+          { subject: "الرياضيات", time: "6:00 - 8:00 م", color: "blue", subjectId: "math" }
+        ],
+        tasks: [
+          { id: "tue_1", text: "مراجعة أنواع التشبيه الخمسة والاستعارة المكنية والتصريحية قبل شيت البلاغة", targetSub: "arabic" },
+          { id: "tue_2", text: "مراجعة خطوات البرهان في تشابه المثلثات ونظرية تاليس ومنصف الزاوية", targetSub: "math" },
+          { id: "tue_3", text: "بعد العودة (9:30 م): حل واجبات العربي والرياضة + تحضير دروس الأربعاء", targetSub: "math" }
+        ]
+      },
+      {
+        dayKey: "wed",
+        dayName: "الأربعاء",
+        lessons: [
+          { subject: "التاريخ", time: "4:00 - 5:00 م", color: "amber", subjectId: "history" },
+          { subject: "العلوم المتكاملة", time: "5:00 - 6:00 م", color: "cyan", subjectId: "science" },
+          { subject: "اللغة الفرنسية", time: "7:30 - 8:30 م", color: "indigo", subjectId: "french" }
+        ],
+        tasks: [
+          { id: "wed_1", text: "مراجعة تصريفات أفعال المجموعة الأولى و(être / avoir / aller) ومواقف تقديم النفس", targetSub: "french" },
+          { id: "wed_2", text: "مراجعة التكيف الأسموزي للكائنات المائية وطبقات الغلاف الجوي والضغط الجوي", targetSub: "science" },
+          { id: "wed_3", text: "مراجعة مصادر دراسة الحضارات وعصور مصر الفرعونية + حل بنك التريكات", targetSub: "history" }
+        ]
+      },
+      {
+        dayKey: "thu",
+        dayName: "الخميس",
+        lessons: [
+          { subject: "الفلسفة والمنطق", time: "4:00 - 5:00 م", color: "purple", subjectId: "philosophy" },
+          { subject: "اللغة الإنجليزية", time: "5:30 - 6:30 م", color: "rose", subjectId: "english" }
+        ],
+        tasks: [
+          { id: "thu_1", text: "حل تدريبات على مربع أرسطو والحدود المنطقية قبل حصة الفلسفة والمنطق", targetSub: "philosophy" },
+          { id: "thu_2", text: "مراجعة Present Perfect وقاعدة Articles (a / an / the / no article)", targetSub: "english" },
+          { id: "thu_3", text: "مساءً (8:30 م): جلسة التحدي الإضافي وحل 20 سؤالاً عشوائياً في بنك التريكات", targetSub: "all" }
+        ]
+      },
+      {
+        dayKey: "fri",
+        dayName: "الجمعة",
+        lessons: [
+          { subject: "يوم التقفيل والمراجعة الشاملة", time: "مفتوح حسب الدروس الإضافية", color: "slate", subjectId: "all" }
+        ],
+        tasks: [
+          { id: "fri_1", text: "فترة الصباح: تصفية أي واجبات متبقية ومراجعة ملخصات الأسبوع", targetSub: "all" },
+          { id: "fri_2", text: "فترة العصر: دخول اختبار التحدي الشامل (15 سؤالاً) ومراجعة كل الأخطاء", targetSub: "all" },
+          { id: "fri_3", text: "المساء: تحضير دروس السبت (عربي ورياضيات) لتبدأ الأسبوع في الصدارة", targetSub: "arabic" }
+        ]
+      }
+    ];
+
+    // ==================== 2. قاعدة بيانات المراجعة المركزة والقواعد (جميع المواد) ====================
+    const subjectsMeta = [
+      { id: "arabic", name: "اللغة العربية", icon: "📖" },
+      { id: "math", name: "الرياضيات", icon: "📐" },
+      { id: "french", name: "الفرنساوي", icon: "🇫🇷" },
+      { id: "english", name: "الإنجليزي", icon: "🇬🇧" },
+      { id: "science", name: "العلوم المتكاملة", icon: "🔬" },
+      { id: "philosophy", name: "الفلسفة والمنطق", icon: "🧠" },
+      { id: "history", name: "التاريخ", icon: "🏛️" }
+    ];
+
+    const reviewCardsData = [
+      // --- اللغة العربية ---
+      {
+        subject: "arabic",
+        subtopic: "النحو",
+        title: "1. كان وأخواتها: الفرق القاطع بين الناقصة والتامة",
+        badge: "فخ امتحانات متكرر",
+        summary: "كان الناقصة تدخل على جملة اسمية (مبتدأ + خبر) فتحتاج لخبر يتمم معناها. أما كان التامة فتكتفي بمرفوعها (فاعل) ويتم المعنى عندها، وغالباً تأتي بمعنى (وُجد / حصل / تحقق) وتُسبق بـ (أينما، حيثما، حين، ما دام، ما برح).",
+        table: {
+          headers: ["المثال", "نوع كان", "إعراب ما بعدها", "الاختبار السريع (احذف كان)"],
+          rows: [
+            ["كان الطالبُ مجتهداً", "ناقصة", "الطالبُ: اسم كان مرفوع | مجتهداً: خبر كان منصوب", "الطالبُ مجتهدٌ (جملة مفيدة ✅)"],
+            ["اجتهد فكان النجاحُ", "تامة", "النجاحُ: فاعل مرفوع بالضمة", "النجاحُ (ليست جملة مفيدة ❌)"],
+            ["اتقِ الله حيثما كنتَ", "تامة", "تاء الفاعل: ضمير في محل رفع فاعل", "أنتَ (ليست جملة مفيدة ❌)"],
+            ["ما زال الماءُ في الإناء", "ناقصة", "الماءُ: اسم ما زال | في الإناء: شبه جملة خبر", "الماءُ في الإناء (جملة مفيدة ✅)"],
+            ["ما زال الماءُ من الإناء", "تامة (بمعنى انتهى)", "الماءُ: فاعل مرفوع بالضمة", "الماءُ من الإناء (غير مفيدة ❌)"]
+          ]
+        },
+        secret: "تذكر: (ليس، فتئ، زال) لا تأتي تامة أبداً في المنهج وتلزم النقصان دائماً!"
+      },
+      {
+        subject: "arabic",
+        subtopic: "النحو",
+        title: "2. كاد وأخواتها (المقاربة والرجاء والشروع) وحكم اقتران خبرها بـ (أن)",
+        badge: "قاعدة أساسية",
+        summary: "تعمل عمل كان (ترفع الاسم وتنصب الخبر) بشرط واحد صارم: أن يكون خبرها جملة فعلية فعلها مضارع فقط! وإذا جاء الخبر اسماً أو فعل ماضٍ فهي أفعال تامة وما بعدها فاعل.",
+        points: [
+          "أفعال المقاربة: كاد، كرب، أوشك (قرب وقوع الخبر).",
+          "أفعال الرجاء: عسى، حرى، اخلولق (تمني وقوع الخبر).",
+          "أفعال الشروع: بدأ، أخذ، شرع، أنشأ، طفق، جعل، هبّ (البدء في الخبر).",
+          "حكم اقتران الخبر بـ (أن): يقل مع (كاد، كرب) | يكثر مع (أوشك، عسى) | يجب مع (حرى، اخلولق) | يمتنع مع (أفعال الشروع كلها)."
+        ],
+        secret: "فخ خطير: (أخذ الطالبُ الكتابَ) -> الطالب فاعل والكتاب مفعول به (لا يوجد فعل مضارع). أما (أخذ الطالبُ يكتبُ) -> الطالب اسم أخذ مرفوع، وجملة (يكتب) في محل نصب خبر أخذ."
+      },
+      {
+        subject: "arabic",
+        subtopic: "النحو",
+        title: "3. إعمال المشتقات (اسم الفاعل - صيغ المبالغة - اسم المفعول)",
+        badge: "سر الإعراب السريع",
+        summary: "يعمل المشتق عمل فعله بلا شروط إذا كان مُعرّفاً بـ (أل)، ويعمل بشرطين إذا كان نكرة منوّنة: أن يدل على الحال أو الاستقبال، وأن يُسبق بـ (مبتدأ، نفي، استفهام، موصوف، نداء).",
+        points: [
+          "اسم الفاعل وصيغ المبالغة (فعّال، مفعال، فعول، فعيل، فَعِل): ضع مكانها الفعل المبني للمعلوم -> ترفع فاعلاً وتنصب مفعولاً به.",
+          "اسم المفعول (مفعول / ميم مضمومة وفتح ما قبل الآخر): ضع مكانه الفعل المبني للمجهول -> يرفع (نائب فاعل) دائماً!",
+          "علامة الإعمال في النكرة: التنوين أو بقاء النون في المثنى والجمع. لو حُذف التنوين أو النون فما بعده (مضاف إليه مجرور)."
+        ],
+        secret: "قارن بدقة: (أفاهمٌ أخوك الدرسَ؟) -> أخوك: فاعل مرفوع بالواو، الدرسَ: مفعول به. أما (أمفهومٌ الدرسُ؟) -> الدرسُ: نائب فاعل مرفوع بالضمة."
+      },
+      {
+        subject: "arabic",
+        subtopic: "البلاغة",
+        title: "4. الحقيقة والمجاز + أنواع التشبيه الخمسة وسر جماله",
+        badge: "مراجعة شيت البلاغة",
+        summary: "التشبيه هو عقد مشاركة بين طرفين (المشبه والمشبه به) في صفة مشتركة (وجه الشبه) باستخدام أداة تشبيه.",
+        points: [
+          "1. التشبيه المفصّل (4 أركان): الجندي كالأسد في الشجاعة.",
+          "2. التشبيه المجمل (3 أركان - حذف الأداة أو وجه الشبه): الجندي كالأسد / الجندي أسد في الشجاعة.",
+          "3. التشبيه البليغ (2 ركنان فقط - المشبه والمشبه به): الجندي أسد / نور العلم / كتاب الحياة.",
+          "4. التشبيه التمثيلي: تشبيه حالة بحالة (صورة بصورة) وغالباً توجد أداة تشبيه (مثل قوله تعالى: مثل الذين ينفقون أموالهم... كمثل حبة).",
+          "5. التشبيه الضمني: يُفهم من مضمون الكلام ولا توجد أداة تشبيه، والشطر الثاني يكون حكمة تؤكد الأول (تهون علينا في المعالي نفوسنا / ومن يخطب الحسناء لم يغلها المهر).",
+          "سر الجمال: التشخيص (غير عاقل بعاقل) | التجسيم (معنوي بمادي) | التوضيح (مادي بمادي أو معنوي بمعنوي)."
+        ],
+        secret: "مفتاح التفريق: إذا وُجدت أداة تشبيه في جملة واحدة فهو مفصل أو مجمل؛ وإن كانت صورة مركبة بأداة فهو تمثيلي؛ وإن خلت من الأداة في صورة مركبة وحكمة فهو ضمني."
+      },
+      {
+        subject: "arabic",
+        subtopic: "البلاغة",
+        title: "5. الاستعارة المكنية والاستعارة التصريحية",
+        badge: "مهم جداً",
+        summary: "الاستعارة هي تشبيه بليغ حُذف أحد طرفيه الأساسيين (المشبه أو المشبه به).",
+        points: [
+          "الاستعارة المكنية: يُذكر فيها (المشبه) ويُحذف (المشبه به) ويُرمز له بشيء من لوازمه. مثال: (ابتسم الحظُ) -> شبه الحظ بإنسان يبتسم وحذف الإنسان.",
+          "الاستعارة التصريحية: يُحذف فيها (المشبه) ويُصرّح بـ (المشبه به) فقط، وغالباً تكون كلمة واحدة. مثال: (عبر أسودُنا القناة) -> شبه الجنود بالأسود وحذف الجنود وصرح بالأسود."
+        ],
+        secret: "اختبر نفسك: اسأل 'هل هذه الجملة حقيقية؟' لو الجواب لا، حدد الموجود: لو الصفة هي الخيالية فهي (مكنية)، ولو الاسم نفسه مستعار لغير معناه فهو (تصريحية)."
+      },
+      {
+        subject: "arabic",
+        subtopic: "الأدب",
+        title: "6. خلاصة الأدب: العصر الجاهلي وصدر الإسلام والعصر الأموي",
+        badge: "ملخص سريع",
+        summary: "تطور الشعر والنثر عبر العصور الثلاثة المقررة في الترم الأول:",
+        points: [
+          "العصر الجاهلي: القصيدة تبدأ بالغزل والبكاء على الأطلال، ثم الوصف، ثم الغرض الأساسي، وتختم بالحكمة. المعلقات 7 (أو 10) وأشهر شعرائها امرؤ القيس وزهير وطرفة. النثر: الوصايا والحكم والأمثال (لكل مثل مورد ومضرب).",
+          "عصر صدر الإسلام: هذّب الإسلام ألفاظ الشعر وحارب العصبية القبلية، وظهرت أغراض جديدة كشعر الفتوح والمغازي. ازدهرت الخطابة والرسائل وظهر القرآن الكريم والحديث الشريف كأعلى نموذج بياني.",
+          "العصر الأموي: عادت العصبية القبلية فظهر شعر (النقائض) بين جرير والفرزدق والأخطل، وظهر الغزل الصريح (عمر بن أبي ربيعة) والغزل العفيف (جميل بثينة)، وازدهرت الخطابة بسبب الصراعات الحزبية والسياسية."
+        ],
+        secret: "تذكر: النقائض هي قصائد يمتزج فيها الفخر بالهجاء على نفس الوزن والقافية."
+      },
+
+      // --- الرياضيات ---
+      {
+        subject: "math",
+        subtopic: "الجبر",
+        title: "1. المميز ونوع الجذرين + العلاقة بين جذري المعادلة التربيعية",
+        badge: "قوانين الجبر",
+        summary: "للمعادلة التربيعية: أ س² + ب س + جـ = 0 حيث أ ≠ 0، المميز (Δ) = ب² - 4 أ جـ.",
+        points: [
+          "إذا كان Δ > 0 (موجب): الجذران حقيقيان مختلفان.",
+          "إذا كان Δ = 0 (صفر): الجذران حقيقيان متساويان (المنحنى يمس محور السينات).",
+          "إذا كان Δ < 0 (سالب): الجذران مركبان وغير حقيقيين (مترافقان).",
+          "مجموع الجذرين (ل + م) = - ب ÷ أ | حاصل ضرب الجذرين (ل × م) = جـ ÷ أ.",
+          "تكوين المعادلة التربيعية: س² - (مجموع الجذرين) س + (حاصل ضربهما) = 0."
+        ],
+        secret: "فخ شائع: إذا كان أحد الجذرين معكوساً جمعياً للآخر فإن ب = 0 (معامل س = 0). وإذا كان معكوساً ضربياً للآخر فإن أ = جـ (الحد المطلق = معامل س²)."
+      },
+      {
+        subject: "math",
+        subtopic: "الجبر",
+        title: "2. الأعداد المركبة (ت) وإشارة الدالة",
+        badge: "تأسيس الجبر",
+        summary: "العدد التخيلي (ت) حيث ت² = -1، ت³ = -ت، ت⁴ = 1 (ولمعرفة ت أس ن اقسم ن على 4 وانظر للباقي).",
+        points: [
+          "ت^(4ن) = 1 | ت^(4ن+1) = ت | ت^(4ن+2) = -1 | ت^(4ن+3) = -ت.",
+          "ترافق الأعداد المركبة: مرافق (3 + 4ت) هو (3 - 4ت) — نغير إشارة الجزء التخيلي فقط!",
+          "إشارة الدالة الثابتة د(س) = جـ: مثل إشارة جـ دائماً.",
+          "إشارة الدالة الخطية د(س) = ب س + جـ: نساويها بالصفر لنوجد الجذر (س = -جـ/ب)، على يمينه مثل إشارة ب، وعلى يساره عكس إشارة ب.",
+          "إشارة الدالة التربيعية: إذا كان لها جذران ل، م فبين الجذرين عكس إشارة (أ)، وخارج الجذرين مثل إشارة (أ)."
+        ],
+        secret: "احذر: √(-4) × √(-9) = (2ت) × (3ت) = 6ت² = -6، وليس √(36) = +6!"
+      },
+      {
+        subject: "math",
+        subtopic: "حساب المثلثات",
+        title: "3. المقابل والمجاور والوتر + الدوال المثلثية وإشارات الأرباع",
+        badge: "القاعدة اللي طلبتها يا يوسف",
+        summary: "في المثلث القائم الزاوية لأي زاوية حادة (θ): الضلع المواجه للزاوية القائمة هو (الوتر)، والضلع المواجه للزاوية θ هو (المقابل)، والضلع الذي يلمس θ هو (المجاور).",
+        table: {
+          headers: ["الدالة الأساسية", "القانون في المثلث القائم", "مقلوب الدالة", "قانون المقلوب"],
+          rows: [
+            ["جا θ (sin)", "المقابل ÷ الوتر", "قتا θ (csc)", "الوتر ÷ المقابل = 1 ÷ جا θ"],
+            ["جتا θ (cos)", "المجاور ÷ الوتر", "قا θ (sec)", "الوتر ÷ المجاور = 1 ÷ جتا θ"],
+            ["ظا θ (tan)", "المقابل ÷ المجاور = جا θ ÷ جتا θ", "ظتا θ (cot)", "المجاور ÷ المقابل = جتا θ ÷ جا θ"]
+          ]
+        },
+        points: [
+          "قاعدة إشارات الأرباع (كل جبار ظالم جاته داهية): الربع الأول (0°–90°): الكل موجب | الربع الثاني (90°–180°): جا ومقلوبها قتا موجب | الربع الثالث (180°–270°): ظا ومقلوبها ظتا موجب | الربع الرابع (270°–360°): جتا ومقلوبها قا موجب.",
+          "التحويل بين الستيني والدائري: س° ÷ 180° = θد ÷ π ، وطول القوس ل = θد × نق.",
+          "الزوايا المنتسبة: (180° ± θ) و (360° ± θ) تحافظ على اسم الدالة (جا تفضل جا). أما (90° ± θ) و (270° ± θ) فتُغيّر التاء (جا ↔ جتا، ظا ↔ ظتا، قا ↔ قتا) مع مراعاة إشارة الربع الأصلي!"
+        ],
+        secret: "متطابقة فيثاغورس الأساسية: جا²θ + جتا²θ = 1 (لأي نقطة (س، ص) على دائرة الوحدة: جتا θ = س، جا θ = ص)."
+      },
+      {
+        subject: "math",
+        subtopic: "الهندسة",
+        title: "4. خطوات كتابة البرهان في تشابه المثلثات ونظرية تاليس ومنصف الزاوية",
+        badge: "طريقة البرهان المضمونة",
+        summary: "للحصول على الدرجة النهائية في البرهان الهندسي، اكتب دائماً بنظام: (المعطيات -> العمل إن وُجد -> البرهان بخطوات مرتبة: بما أن... إذن...).",
+        points: [
+          "حالات تشابه مثلثين: (1) تساوي زاويتين في الأول مع نظيرتيهما في الثاني | (2) تناسب الأضلاع الثلاثة المتناظرة | (3) تساوي زاوية وتناسب الضلعين الحاملين لها.",
+          "النتيجة الذهبية للتشابه: النسبة بين مساحتي مثلثين متشابهين = مربع النسبة بين طولي أي ضلعين متناظرين (م1 ÷ م2 = (ل1 ÷ ل2)²)، أما النسبة بين المحيطين فتساوي النسبة بين الضلعين بدون تربيع!",
+          "نظرية تاليس: المستقيم الموازي لأحد أضلاع مثلث ويقطع الضلعين الآخرين يقسمهما إلى قطع أطوالها متناسبة.",
+          "منصف الزاوية: المنصف الداخلي أو الخارجي لزاوية رأس مثلث يقسم القاعدة إلى جزأين النسبة بين طوليهما تساوي النسبة بين طولي الضلعين الآخرين."
+        ],
+        secret: "خطأ قاتل في التشابه: لازم تكتب رؤوس المثلثين المتشابهين بنفس ترتيب الزوايا المتساوية عشان تطلع نسب الأضلاع صح 100%!"
+      },
+
+      // --- اللغة الفرنسية ---
+      {
+        subject: "french",
+        subtopic: "الجرامر",
+        title: "1. أدوات النكرة والمعرفة وتصريف الأفعال الأساسية",
+        badge: "قواعد الفرنساوي",
+        summary: "الاسم في الفرنسية إما مذكر أو مؤنث، مفرد أو جمع، وتحدده الأداة التي تسبقه:",
+        points: [
+          "أدوات النكرة: un (مفرد مذكر) | une (مفرد مؤنث) | des (جمع بنوعيه).",
+          "أدوات المعرفة: le (مفرد مذكر بادئ بساكن) | la (مفرد مؤنث بادئ بساكن) | l' (مفرد بادئ بمتحرك) | les (جمع بنوعيه).",
+          "فعل être (يكون): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+          "فعل avoir (يملك / لديه عمر): j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.",
+          "فعل aller (يذهب): je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont.",
+          "أفعال المجموعة الأولى (-er) مثل parler / aimer: نحذف er ونضيف النهايات: (je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent)."
+        ],
+        secret: "تريك النفي: عند النفي بـ (ne ... pas) تتحول أدوات النكرة (un, une, des) إلى (de / d') دائماً، إلا إذا كان فعل الجملة هو (être) فتبقى الأداة كما هي!"
+      },
+      {
+        subject: "french",
+        subtopic: "الكلمات والمصطلحات",
+        title: "2. أيام الأسبوع والشهور والألوان والأرقام (لسبق المستر في الحصة)",
+        badge: "كن الأول في الدرس",
+        summary: "هذه الكلمات يسأل عنها المسيو دائماً كمعلومات تمهيدية وتراكمية:",
+        points: [
+          "أيام الأسبوع (كلها مذكر وتُسبق بـ le للدلالة على التكرار): Samedi (السبت), Dimanche (الأحد), Lundi (الإثنين), Mardi (الثلاثاء), Mercredi (الأربعاء), Jeudi (الخميس), Vendredi (الجمعة).",
+          "الألوان (Les couleurs): rouge (أحمر), bleu/bleue (أزرق), vert/verte (أخضر), jaune (أصفر), noir/noire (أسود), blanc/blanche (أبيض), gris/grise (رمادي). ملحوظة: (orange برتقالي) و (marron بني) لا يتغيران عند التأنيث أو الجمع!",
+          "السمات الشخصية: sociable (اجتماعي), timide (خجول), bavard/bavarde (ثرثار), ordonné/ordonnée (منظم), sympa (لطيف), génial (رائع).",
+          "أدوات الفصل (Les fournitures scolaires): un stylo (قلم جاف), un crayon (قلم رصاص), un cahier (كراسة), un livre (كتاب), une gomme (أستيكة), une trousse (مقلمة), un sac à dos (حقيبة ظهر)."
+        ],
+        secret: "ملحوظة ذكية: في مصر يبدأ الأسبوع يوم السبت (Samedi)، أما في فرنسا فيبدأ الأسبوع يوم الإثنين (Lundi)."
+      },
+      {
+        subject: "french",
+        subtopic: "التعبيرات والمواقف",
+        title: "3. أهم المواقف والتعبيرات اليومية (Situations)",
+        badge: "مواقف مضمونة",
+        summary: "كيف تسأل وتجيب باحترافية في مواقف التعارف:",
+        points: [
+          "للسؤال عن الاسم: Comment tu t'appelles ? / Quel est ton nom ? -> الرد: Je m'appelle Youssef / Moi, c'est Youssef.",
+          "للسؤال عن العمر: Quel âge as-tu ? -> الرد: J'ai quinze ans (15 ans) / J'ai seize ans (16 ans).",
+          "للسؤال عن الحال: Comment ça va ? / Ça va ? -> الرد: Ça va bien, merci / Pas mal / Comme ci, comme ça.",
+          "لتقديم شخص آخر: C'est + اسم مفرد / Ce sont + اسم جمع / Voici + مفرد أو جمع / Il s'appelle Khaled.",
+          "للسؤال عن اللون المفضل: Quelle couleur préfères-tu ? -> الرد: Je préfère le bleu (الألوان كاسم تأخذ le دائماً)."
+        ],
+        secret: "انتبه: كلمة (couleur لون) مؤنثة فنقول (Quelle couleur)، لكن عندما نختار لوناً كاسم نقول (le rouge, le vert)."
+      },
+
+      // --- اللغة الإنجليزية ---
+      {
+        subject: "english",
+        subtopic: "الجرامر",
+        title: "1. Past Simple vs Past Continuous & Present Perfect",
+        badge: "Grammar Rules",
+        summary: "الفرق الجوهري بين الماضي البسيط والماضي المستمر والمضارع التام:",
+        points: [
+          "Past Simple (التصريف الثاني): حدث بدأ وانتهى في وقت محدد في الماضي (yesterday, ago, in 2020, last...). النفي والسؤال بـ (didn't / Did + inf).",
+          "Past Continuous (was/were + V-ing): حدث كان مستمراً في وقت محدد في الماضي، أو قطعه حدث آخر قصير (While + ماضي مستمر، ماضي بسيط | When + ماضي بسيط، ماضي مستمر).",
+          "Present Perfect (have/has + P.P.): حدث تم في الماضي وله أثر في الحاضر، أو بدأ في الماضي وما زال مستمراً (since + بداية المدة / for + المدة كاملة / just / already / yet / ever / never)."
+        ],
+        secret: "تريك مهم: بعد (While) لو مفيش فاعل نستخدم (V-ing) مباشرة: While studying, I fell asleep. ولا نستخدم (was/were + ing) مع أفعال الشعور والحواس والملكية مثل (know, want, love, own)."
+      },
+      {
+        subject: "english",
+        subtopic: "الجرامر",
+        title: "2. Articles (a / an / the / no article) & Countable/Uncountable",
+        badge: "Grammar Traps",
+        summary: "متى نستخدم الأدوات ومتى نمنعها؟",
+        points: [
+          "a / an: قبل الاسم المفرد المعدود النكرة لأول مرة (حسب الصوت المتحرك وليس الحرف: a university, an hour, an honest man).",
+          "the: عند التخصيص، أو ذكر الشيء للمرة الثانية، أو الفريد من نوعه (the sun, the moon)، أو صفات التفضيل (the best)، أو مع الأنهار والبحار وسلاسل الجبال.",
+          "No Article (بدون أداة): قبل الأسماء الجمع والأسماء التي لا تُعد عندما نتحدث عنها بصفة عامة (Water is essential / Students need sleep)، وقبل الوجبات واللغات والرياضات."
+        ],
+        secret: "أشهر الكلمات التي لا تُعد وتعامل معاملة المفرد في الإنجليزي: (information, advice, news, furniture, equipment, money, luggage)."
+      },
+      {
+        subject: "english",
+        subtopic: "الكلمات والمتلازمات",
+        title: "3. Key Vocabulary, Collocations & Prepositions",
+        badge: "Vocab & Tricks",
+        summary: "أهم المتلازمات اللفظية وحروف الجر التي تتكرر في أسئلة الاختياري:",
+        points: [
+          "do research (يجري بحثاً) | make a mistake (يرتكب خطأ) | make progress (يحرز تقدماً) | do a favour (يقدم معروفاً).",
+          "play a role in (يلعب دوراً في) | have an effect on (له تأثير على) | lead to / result in (يؤدي إلى) | result from (ينتج عن).",
+          "proud of (فخور بـ) | interested in (مهتم بـ) | keen on (حريص على / شغوف بـ) | responsible for (مسؤول عن).",
+          "الفرق بين (rob / steal): rob + المكان أو الشخص (rob a bank) | steal + الشيء المسروق (steal money)."
+        ],
+        secret: "تذكر: (look forward to + V-ing / noun) — حرف الجر to هنا يتبعه فعل مضاف له ing وليس المصدر!"
+      },
+
+      // --- العلوم المتكاملة ---
+      {
+        subject: "science",
+        subtopic: "الغلاف المائي",
+        title: "1. الخصائص الكيميائية والفيزيائية الفريدة للماء (كيمياء وفيزياء)",
+        badge: "العلوم المتكاملة",
+        summary: "يتكون جزيء الماء (H₂O) من ارتباط ذرة أكسجين بذرتي هيدروجين برابطتين تساهميتين قطبيتين الزاوية بينهما 104.5°، وترتبط جزيئات الماء معاً بروابط هيدروجينية.",
+        points: [
+          "الروابط الهيدروجينية هي السبب في ارتفاع درجة غليان الماء (100°C) رغم صغر كتلته الجزيئية مقارنة بـ H₂S.",
+          "الكثافة الشاذة للماء: تصل كثافة الماء النقي لأقصى قيمة (1 جم/سم³) عند درجة 4°C. وعندما يبرد أقل من 4°C يتمدد وتقل كثافته فيطفو الجليد فوق السطح، مما يحمي الكائنات البحرية في القاع من التجمد!",
+          "الحرارة النوعية المرتفعة للماء (4180 J/kg.K): تجعل الماء يمتص كميات كبيرة من الحرارة دون أن ترتفع حرارته بسرعة، فيحافظ على ثبات درجة حرارة الكائنات الحية والمناخ الساحلي."
+        ],
+        secret: "تذكر العلاقة العكسية: عند تجمد الماء يزداد حجمه (بسبب الشكل السداسي للبلورات) فتقل كثافته ويطفو."
+      },
+      {
+        subject: "science",
+        subtopic: "الغلاف المائي والهوائي",
+        title: "2. التكيف الأسموزي في الكائنات المائية + طبقات الغلاف الجوي",
+        badge: "أحياء وفيزياء",
+        summary: "كيف تتكيف الأسماك مع ملوحة الماء، وما خصائص الغلاف الجوي المحيط بالأرض؟",
+        points: [
+          "أسماك المياه العذبة: تركيز الأملاح داخل جسمها أعلى من الماء المحيط، فينتقل الماء إلى جسمها بالخاصية الأسموزية؛ لذا تتخلص من الماء الزائد عبر الكليتين في صورة بول مخفف جداً.",
+          "أسماك المياه المالحة (البحار): تركيز الأملاح في ماء البحر أعلى من جسمها فتفقد الماء؛ لذا تشرب كميات كبيرة من ماء البحر وتطرد الأملاح الزائدة عبر خلايا متخصصة في الخياشيم وتُخرج بولاً مركزاً.",
+          "طبقات الغلاف الجوي من الأسفل للأعلى: (1) التروبوسفير (تحدث فيها كل الظواهر الجوية وتنخفض الحرارة 6.5°C كل 1 كم) -> (2) الستراتوسفير (تحتوي على طبقة الأوزون O₃) -> (3) الميزوسفير (أبرد الطبقات وتحترق فيها الشهب) -> (4) الثيرموسفير (الأعلى حرارة وتحتوي الأيونوسفير)."
+        ],
+        secret: "الضغط الجوي المعتاد عند سطح البحر = 1013.25 ملي بار (1 atm)، ويقل الضغط الجوي كلما ارتفعنا لأعلى لنقص طول عمود الهواء."
+      },
+
+      // --- الفلسفة والمنطق ---
+      {
+        subject: "philosophy",
+        subtopic: "الفلسفة",
+        title: "1. خصائص التفكير الإنساني وأساليبه وعوامل الوقوع في الخطأ",
+        badge: "مبادئ الفلسفة",
+        summary: "التفكير هو هبة الله للإنسان وهو نشاط عقلي غير مرئي يُستدل عليه من السلوك الظاهري.",
+        points: [
+          "أساليب التفكير الخمسة: (1) الخرافي (تفسير الظواهر بأسباب غير حقيقية كالسحر والتمائم) | (2) الديني (ربط الظواهر بقدرة الله تعالى) | (3) الفلسفي (البحث عن العلل البعيدة والمبادئ الأولى بالتأمل العقلي) | (4) العلمي (البحث عن العلل القريبة المباشرة بالتجربة) | (5) الإبداعي (إنتاج أفكار جديدة وأصيلة).",
+          "العوامل الذاتية للوقوع في خطأ التفكير: تغليب العاطفة على العقل، القابلية للاستهواء (سرعة تصديق الشائعات)، التسرع في الحكم، التعصب والتطرف.",
+          "العوامل الموضوعية للوقوع في خطأ التفكير: عدم الدقة في استخدام اللغة، نقص المعلومات، الهيمنة (السيطرة الفكرية)، صعوبة المشكلة."
+        ],
+        secret: "مفتاح الحل: لو السؤال بيتكلم عن سبب مباشر وقريب للمرض أو الظاهرة فهو (علمي)، ولو بيسأل عن أصل الوجود وغاية الحياة فهو (فلسفي)."
+      },
+      {
+        subject: "philosophy",
+        subtopic: "المنطق",
+        title: "2. الحدود المنطقية والقضايا الحملية والاستغراق ومربع أرسطو",
+        badge: "قواعد المنطق",
+        summary: "القضية الحملية تتكون من (موضوع + محمول + رابطة)، وتنقسم من حيث الكم والكيف إلى 4 قضايا:",
+        table: {
+          headers: ["نوع القضية", "الرمز", "مثال", "الموضوع", "المحمول"],
+          rows: [
+            ["كلية موجبة", "ك . م", "كل الطلاب ناجحون", "مستغرق ✅", "غير مستغرق ❌"],
+            ["كلية سالبة", "ك . س", "كل العرب ليسوا خائنين", "مستغرق ✅", "مستغرق ✅"],
+            ["جزئية موجبة", "ج . م", "بعض الفلاسفة حكماء", "غير مستغرق ❌", "غير مستغرق ❌"],
+            ["جزئية سالبة", "ج . س", "بعض الطيور لا تطير", "غير مستغرق ❌", "مستغرق ✅"]
+          ]
+        },
+        points: [
+          "قاعدة الاستغراق الذهبية: الكليات (ك.م / ك.س) تستغرق الموضوع، والسوالب (ك.س / ج.س) تستغرق المحمول!",
+          "مربع أرسطو: التناقض بين (ك.م ↔ ج.س) وبين (ك.س ↔ ج.م) — لا يصدقان معاً ولا يكذبان معاً (حكمهما مختلف دائماً). التضاد بين (ك.م ↔ ك.س) — لا يصدقان معاً وقد يكذبان معاً."
+        ],
+        secret: "احفظها في كلمتين: (الكليات تستغرق الموضوع، والسوالب تستغرق المحمول) — تحل بيها أي سؤال استغراق في ثانيتين!"
+      },
+
+      // --- التاريخ ---
+      {
+        subject: "history",
+        subtopic: "الحضارة والتاريخ",
+        title: "1. مفهوم الحضارة والتاريخ ومصادر دراسة الحضارات",
+        badge: "ملخص التاريخ",
+        summary: "الحضارة هي ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته مادياً ومعنوياً، وغايتها تعمير الكون.",
+        points: [
+          "انتقلت الحضارة كطائر جوال: بدأت في الشرق (مصر، العراق، فارس) -> انتقلت للغرب (اليونان والرومان) -> عادت للشرق (الحضارة الإسلامية لنحو 1000 عام) -> استقرت حالياً في الغرب الحديث.",
+          "المصادر الأولية (أكثر دقة لأنها عاصرت الحدث): الآثار (المصدر الأساسي)، النقوش (حجر باليرمو وصلاية نعرمر)، البرديات (بردية إيبرس الطبية)، الاستراكا (شقافات الفخار للطبقة الفقيرة والمتوسطة)، النقود والمسكوكات (تحدد الحالة الاقتصادية والعصر التاريخي)، كتابات المؤرخين القدماء (مانيتون السمنودي وهيرودوت).",
+          "المصادر الثانوية (المراجع): كتابات الفلاسفة (سقراط وأفلاطون وأرسطو)، كتابات الشعراء (هوميروس صاحب الإلياذة والأوديسة)، والأساطير (إيزيس وأوزوريس في مصر، والطوفان في العراق)."
+        ],
+        secret: "فخ امتحانات التاريخ: لم تعرف مصر الفرعونية العملة المسكوكة (النقود)، لذلك لا تُعد النقود مصدراً لدراسة تاريخ مصر الفرعوني!"
+      }
+    ];
+
+    // ==================== 3. بنك الأسئلة والتريكات الشامل (90 سؤالاً لكل المواد) ====================
+    const quizData = [
+      // --- اللغة العربية (18 سؤالاً مليئاً بالفخاخ) ---
+      { id: 1, subject: "arabic", topic: "النحو • كان التامة والناقصة", q: "«اجتهد الطالبُ في دروسه فكان التفوقُ حليفَه، فصار متفوقاً حيثما كان». ما إعراب كلمتي (التفوقُ) و(تاء الفاعل في كان الثانية) على الترتيب؟", opts: ["فاعل مرفوع — اسم كان", "اسم كان مرفوع — فاعل مرفوع", "فاعل مرفوع — فاعل مرفوع", "اسم كان مرفوع — اسم كان"], correct: 1, exp: "في (كان التفوقُ حليفَه): حليفَه خبر كان، إذن التفوقُ اسم كان مرفوع. أما في (حيثما كان) فالفعل بمعنى وُجد وهو تام، والفاعل ضمير مستتر تقديره هو (ملاحظة: لو كانت 'حيثما كنت' لكانت التاء فاعلاً، وهنا الضمير المستتر في محل رفع فاعل، وبالتالي الخيار الأدق في التمييز هو اسم كان للأولى وفاعل للثانية)." },
+      { id: 2, subject: "arabic", topic: "النحو • فخاخ كان", q: "«ما زال الماءُ من الإناء» — «ما زال الماءُ في الإناء». ما إعراب كلمة (الماءُ) في الجملتين على الترتيب؟", opts: ["اسم ما زال — اسم ما زال", "فاعل مرفوع — اسم ما زال مرفوع", "اسم ما زال مرفوع — فاعل مرفوع", "مبتدأ مرفوع — فاعل مرفوع"], correct: 1, exp: "التركة: (ما زال) في الجملة الأولى مضارعها (يزول) أي ينتهي ويفنى، فهي تامة وما بعدها (الماءُ) فاعل. أما في الثانية فمضارعها (يزال) أي مستمر في الإناء، فهي ناقصة وما بعدها اسم ما زال!" },
+      { id: 3, subject: "arabic", topic: "النحو • كاد وأخواتها", q: "«أخذ المصريون يبنون وطنهم» — «أخذ المصريون حقوقهم». ما إعراب كلمة (المصريون) في الجملتين؟", opts: ["اسم أخذ مرفوع — فاعل مرفوع", "فاعل مرفوع — اسم أخذ مرفوع", "مبتدأ مرفوع — فاعل مرفوع", "اسم أخذ — اسم أخذ"], correct: 0, exp: "في الأولى جاء الخبر جملة فعلية فعلها مضارع (يبنون) فتكون (أخذ) من أفعال الشروع الناقصة والمصريون اسمها. في الثانية لا يوجد فعل مضارع فتكون (أخذ) فعلاً تاماً والمصريون فاعل." },
+      { id: 4, subject: "arabic", topic: "النحو • حكم اقتران خبر كاد بـ أن", q: "«حرى المظلومُ أن يُنصر». إذا وضعنا (شرع) مكان (حرى) تصبح الجملة الصحيحة:", opts: ["شرع المظلومُ أن يُنصر", "شرع المظلومُ يُنصر", "شرع المظلومين يُنصرون", "شرع المظلومُ منتصراً"], correct: 1, exp: "(حرى) يجب اقتران خبرها بـ (أن)، أما (شرع) فمن أفعال الشروع التي يمتنع اقتران خبرها بـ (أن)، ويجب أن يظل الخبر جملة فعلية فعلها مضارع (يُنصر)." },
+      { id: 5, subject: "arabic", topic: "النحو • إعمال المشتقات", q: "«المؤمنُ شكورٌ ربَّه» — «المؤمنُ شكورُ ربِّه». ما إعراب لفظ الجلالة في الجملتين؟", opts: ["مفعول به منصوب — مضاف إليه مجرور", "مضاف إليه — مفعول به", "فاعل مرفوع — مفعول به", "مفعول به — مفعول به"], correct: 0, exp: "التنوين في (شكورٌ) جعلها صيغة مبالغة عاملة نصبت (ربَّه) مفعولاً به. حذف التنوين في (شكورُ) جعلها غير عاملة وأُضيفت لما بعدها فأصبح (ربِّه) مضافاً إليه مجروراً!" },
+      { id: 6, subject: "arabic", topic: "النحو • اسم الفاعل واسم المفعول", q: "«أمُعطى المتفوقُ جائزةً؟» — «أمُعطٍ المديرُ المتفوقَ جائزةً؟». ما إعراب كلمة (المتفوق) في الجملتين؟", opts: ["مفعول به أول — نائب فاعل", "نائب فاعل مرفوع — مفعول به أول منصوب", "فاعل مرفوع — مفعول به ثانٍ", "مبتدأ مؤخر — فاعل"], correct: 1, exp: "(مُعطى) اسم مفعول من فعل ينصب مفعولين، فيرفع المفعول الأول ليصبح (نائب فاعل) وينصب الثاني. أما (مُعطٍ) فهو اسم فاعل يرفع فاعلاً (المدير) وينصب (المتفوقَ) مفعولاً به أول." },
+      { id: 7, subject: "arabic", topic: "النحو • فخ المبتدأ واسم كان", q: "«أصبحنا وأصبح الملكُ لله». نوع الفعلين (أصبح) في الجملة على الترتيب:", opts: ["ناقص — ناقص", "تام — ناقص", "ناقص — تام", "تام — تام"], correct: 1, exp: "(أصبحنا) الأولى تامة بمعنى دخلنا في الصباح والضمير (نا) فاعل. أما (أصبح الملكُ لله) فناقصة؛ الملك اسمها وشبه الجملة (لله) خبرها." },
+      { id: 8, subject: "arabic", topic: "النحو • فخ كاد التامة", q: "«كاد العدوُّ للمؤمنين» — «كاد العدوُّ ينهزم». إعراب (العدوُّ) في الجملتين:", opts: ["فاعل مرفوع — اسم كاد مرفوع", "اسم كاد — فاعل", "فاعل — فاعل", "مبتدأ — اسم كاد"], correct: 0, exp: "(كاد) الأولى بمعنى دبّر مكيدة ولا يوجد خبر مضارع فهي تامة والعدو فاعل. الثانية بمعنى قارب وخبرها مضارع (ينهزم) فهي ناقصة والعدو اسم كاد." },
+      { id: 9, subject: "arabic", topic: "البلاغة • أنواع التشبيه", q: "قال الشاعر: «تَرْجُو النَّجَاةَ وَلَمْ تَسْلُكْ مَسَالِكَهَا / إِنَّ السَّفِينَةَ لاَ تَجْرِي عَلَى الْيَبَسِ». نوع التشبيه في البيت:", opts: ["تشبيه تمثيلي", "تشبيه ضمني", "تشبيه بليغ", "استعارة تصريحية"], correct: 1, exp: "شبه حال من يطلب النجاة دون أخذ بأسبابها بحال السفينة التي لا تسير على اليابسة، دون أداة تشبيه وبأسلوب الحكمة المؤكدة، فهو تشبيه ضمني." },
+      { id: 10, subject: "arabic", topic: "البلاغة • أنواع التشبيه", q: "«أنتَ نجمٌ في رفعةٍ وضياءٍ / تجتليك العيونُ شرقاً وغرباً». نوع التشبيه في الشطر الأول:", opts: ["مفصل", "مجمل", "بليغ", "تمثيلي"], correct: 1, exp: "المشبه (أنت) + المشبه به (نجم) + وجه الشبه (في رفعة وضياء)، وحُذفت أداة التشبيه (3 أركان)، إذن هو تشبيه مجمل." },
+      { id: 11, subject: "arabic", topic: "البلاغة • الاستعارة", q: "«حدثني التاريخُ عن أمجادِ أمتي». نوع الصورة البيانية وسر جمالها:", opts: ["استعارة مكنية — التشخيص", "استعارة تصريحية — التجسيم", "تشبيه بليغ — التوضيح", "استعارة مكنية — التجسيم"], correct: 0, exp: "شبه التاريخ بإنسان يتحدث، وحذف المشبه به (الإنسان) وأتى بصفة من لوازمه (حدثني)، فسر جمالها التشخيص." },
+      { id: 12, subject: "arabic", topic: "البلاغة • الاستعارة التصريحية", q: "قال تعالى: ﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ﴾. في كلمتي (الظلمات) و(النور):", opts: ["استعارتان مكنيتان", "استعارتان تصريحيتان", "تشبيهان بليغان", "مجاز مرسل"], correct: 1, exp: "شبه الكفر والضلال بالظلمات، وشبه الإيمان والهدى بالنور، وحذف المشبه وصرح بالمشبه به، فهما استعارتان تصريحيتان." },
+      { id: 13, subject: "arabic", topic: "البلاغة • التشبيه البليغ", q: "«قرأتُ كتابَ الحياةِ فتعلمتُ الكثير». صورة التشبيه البليغ في (كتاب الحياة) جاءت على هيئة:", opts: ["المبتدأ والخبر", "الحال وصاحبها", "إضافة المشبه به إلى المشبه", "المفعول المطلق"], correct: 2, exp: "الأصل: الحياةُ كتابٌ (المشبه: الحياة، المشبه به: كتاب)، وجاءت على صورة المضاف والمضاف إليه (كتاب الحياة)." },
+      { id: 14, subject: "arabic", topic: "الأدب • العصر الجاهلي", q: "ما السبب وراء تسمية المعلقات بهذا الاسم حسب أرجح الآراء؟", opts: ["لأنها كُتبت بماء الذهب وعُلقت على أستار الكعبة", "لأنها سريعة التعلق في أذهان الناس لحسنها", "لأنها عُلقت في خيام الملوك فقط", "لأنها كانت تُلقى في سوق عكاظ معلقة"], correct: 1, exp: "أرجح الآراء أنها سُميت معلقات لروعتها وجمالها وسرعة تعلقها في أذهان الناس فحفظوها وتناقلوها." },
+      { id: 15, subject: "arabic", topic: "الأدب • صدر الإسلام", q: "من أغراض الشعر الجديدة التي ظهرت في عصر صدر الإسلام نتيجة الفتوحات:", opts: ["شعر النقائض", "شعر الفتوح والمغازي", "الغزل الصريح", "البكاء على الأطلال"], correct: 1, exp: "ظهر شعر الفتوح والمغازي نتيجة الجهاد وفتح البلدان لنشر الإسلام." },
+      { id: 16, subject: "arabic", topic: "الأدب • العصر الأموي", q: "«النقائض» فن شعري ظهر في العصر الأموي يمتزج فيه غرضان هما:", opts: ["المدح والرثاء", "الفخر والهجاء", "الغزل والحكمة", "الوصف والاعتذار"], correct: 1, exp: "النقائض معارك شعرية يفتخر فيها الشاعر بنفسه وقبيلته ويهجو خصمه على نفس الوزن والقافية." },
+      { id: 17, subject: "arabic", topic: "النحو • صيغ المبالغة", q: "أي جملة مما يلي تحتوي على صيغة مبالغة عاملة؟", opts: ["الله غفّارُ الذنوبِ", "ما معطاءٌ مالَه الفقراءَ إلا الكريمُ", "هذا رجلٌ صبورٌ", "جاء البشيرُ بالخبر"], correct: 1, exp: "(معطاءٌ) على وزن مفعال، منونة، وسبقت بنفي (ما)، فنصبت مفعولين (مالَه — الفقراءَ) ورفعت فاعلاً (الكريمُ)." },
+      { id: 18, subject: "arabic", topic: "النحو • اسم المفعول من غير الثلاثي", q: "«الطالبُ مختارٌ للتكريم» — «الطالبُ مختارٌ كتابَه بعناية». نوع المشتق (مختار) في الجملتين:", opts: ["اسم مفعول — اسم فاعل", "اسم فاعل — اسم مفعول", "اسم مفعول — اسم مفعول", "صيغة مبالغة — اسم فاعل"], correct: 0, exp: "في الأولى وقع عليه الاختيار (الطالب يُختار للتكريم) فهو اسم مفعول. في الثانية هو من قام بالاختيار (الطالب يختار كتابه) فهو اسم فاعل!" },
+
+      // --- الرياضيات (16 سؤالاً: جبر + حساب مثلثات + برهان هندسي) ---
+      { id: 19, subject: "math", topic: "حساب المثلثات • المقابل والمجاور", q: "في المثلث أ ب جـ القائم الزاوية في ب، إذا كان أ ب = 6 سم، ب جـ = 8 سم، فإن (جا أ + جتا جـ) تساوي:", opts: ["1.2", "1.6", "1.4", "2"], correct: 1, exp: "من فيثاغورس الوتر أ جـ = √(36+64) = 10 سم. بالنسبة للزاوية أ: المقابل = ب جـ = 8، إذن جا أ = 8/10 = 0.8. وبالنسبة للزاوية جـ: المجاور = ب جـ = 8، إذن جتا جـ = 8/10 = 0.8. المجموع = 1.6!" },
+      { id: 20, subject: "math", topic: "حساب المثلثات • إشارات الأرباع", q: "إذا كان جا θ < 0 (سالب) و ظا θ > 0 (موجب)، فإن الزاوية θ تقع في الربع:", opts: ["الأول", "الثاني", "الثالث", "الرابع"], correct: 2, exp: "ظا θ موجبة في الربع الأول والثالث، و جا θ سالبة في الثالث والرابع؛ إذن التقاطع هو الربع الثالث." },
+      { id: 21, subject: "math", topic: "حساب المثلثات • الزوايا المنتسبة", q: "إذا كانت θ زاوية حادة وكان جا (θ + 20°) = جتا (2θ + 10°)، فإن قيمة θ تساوي:", opts: ["20°", "30°", "15°", "25°"], correct: 0, exp: "بما أن جا = جتا فإن مجموع الزاويتين = 90°: (θ + 20) + (2θ + 10) = 90 -> 3θ + 30 = 90 -> 3θ = 60 -> θ = 20°." },
+      { id: 22, subject: "math", topic: "حساب المثلثات • القياس الدائري", q: "قياس الزاوية المركزية التي تحصر قوساً طوله 3π سم في دائرة طول نصف قطرها 6 سم يساوي:", opts: ["π ÷ 3", "π ÷ 2", "2π ÷ 3", "π ÷ 6"], correct: 1, exp: "θد = ل ÷ نق = 3π ÷ 6 = π ÷ 2 (وهي تكافئ 90°)." },
+      { id: 23, subject: "math", topic: "حساب المثلثات • دائرة الوحدة", q: "إذا كانت النقطة (-3/5 ، ص) تقع على دائرة الوحدة حيث θ تقع في الربع الثاني، فإن قيمة ظا θ تساوي:", opts: ["-4 ÷ 3", "4 ÷ 3", "-3 ÷ 4", "4 ÷ 5"], correct: 0, exp: "س² + ص² = 1 -> 9/25 + ص² = 1 -> ص² = 16/25. في الربع الثاني ص موجبة = 4/5. إذن ظا θ = ص ÷ س = (4/5) ÷ (-3/5) = -4/3." },
+      { id: 24, subject: "math", topic: "الجبر • المميز ونوع الجذرين", q: "إذا كان جذرا المعادلة: س² - 6س + ك = 0 حقيقيين متساويين، فإن قيمة ك تساوي:", opts: ["6", "9", "12", "36"], correct: 1, exp: "الجذران متساويان إذن المميز = 0: ب² - 4أجـ = (-6)² - 4(1)(ك) = 0 -> 36 - 4ك = 0 -> ك = 9." },
+      { id: 25, subject: "math", topic: "الجبر • فخ معاملات المعادلة", q: "إذا كان أحد جذري المعادلة: (ك - 3) س² - 5س + 2ك = 0 معكوساً ضربياً للآخر، فإن ك تساوي:", opts: ["3", "-3", "2", "1.5"], correct: 1, exp: "فخ: أحد الجذرين معكوس ضربي للآخر إذن أ = جـ (معامل س² = الحد المطلق): ك - 3 = 2ك -> ك = -3." },
+      { id: 26, subject: "math", topic: "الجبر • الأعداد المركبة", q: "أبسط صورة للمقدار: ت^42 + ت^44 تساوي:", opts: ["2", "0", "-2", "2ت"], correct: 1, exp: "ت^42 = ت^(4×10 + 2) = ت² = -1. وت^44 = ت^(4×11) = 1. إذن -1 + 1 = 0!" },
+      { id: 27, subject: "math", topic: "الجبر • إشارة الدالة", q: "الدالة د(س) = س² - 4 تكون سالبة في الفترة:", opts: ["ح - [-2 ، 2]", "]-2 ، 2[", "[-2 ، 2]", "]2 ، ∞["], correct: 1, exp: "جذرا الدالة هما 2 و -2، ومعامل س² موجب؛ إذن الدالة سالبة (عكس إشارة أ) في الفترة المفتوحة بين الجذرين ]-2 ، 2[." },
+      { id: 28, subject: "math", topic: "الهندسة • تشابه المثلثات", q: "مثلثان متشابهان النسبة بين طولي ضلعين متناظرين فيهما 2 : 5، فإذا كانت مساحة المثلث الأصغر 16 سم²، فإن مساحة الأكبر تساوي:", opts: ["40 سم²", "100 سم²", "80 سم²", "64 سم²"], correct: 1, exp: "النسبة بين المساحتين = مربع النسبة بين الضلعين = (2/5)² = 4/25. إذن 16 ÷ المساحة الكبرى = 4 ÷ 25 -> المساحة الكبرى = (16 × 25) ÷ 4 = 100 سم²!" },
+      { id: 29, subject: "math", topic: "الهندسة • نظرية تاليس", q: "في المثلث أ ب جـ، د ∈ أ ب، هـ ∈ أ جـ بحيث د هـ // ب جـ. إذا كان أ د = 4 سم، د ب = 6 سم، أ هـ = 6 سم، فإن طول أ جـ يساوي:", opts: ["9 سم", "15 سم", "10 سم", "12 سم"], correct: 1, exp: "من تاليس: أ د ÷ د ب = أ هـ ÷ هـ جـ -> 4 ÷ 6 = 6 ÷ هـ جـ -> هـ جـ = 9 سم. احذر الفخ: المطلوب أ جـ كله = 6 + 9 = 15 سم!" },
+      { id: 30, subject: "math", topic: "الهندسة • منصف الزاوية", q: "أ ب جـ مثلث فيه أ ب = 6 سم، أ جـ = 8 سم، ب جـ = 7 سم. رُسم أ د ينصف زاوية أ ويقطع ب جـ في د، فإن طول ب د يساوي:", opts: ["3 سم", "4 سم", "3.5 سم", "2.5 سم"], correct: 0, exp: "من نظرية المنصف: ب د ÷ د جـ = أ ب ÷ أ جـ = 6 ÷ 8 = 3 ÷ 4. مجموع الأجزاء = 7 وطول ب جـ = 7 سم، إذن ب د = 3 سم." },
+      { id: 31, subject: "math", topic: "الهندسة • قوة نقطة وتناسب الدائرة", q: "تقاطع الوتران أ ب ، جـ د داخل دائرة في نقطة هـ. إذا كان أ هـ = 4 سم، هـ ب = 9 سم، جـ هـ = 6 سم، فإن طول هـ د يساوي:", opts: ["6 سم", "5 سم", "8 سم", "4.5 سم"], correct: 0, exp: "من التناسب في الدائرة: هـ أ × هـ ب = هـ جـ × هـ د -> 4 × 9 = 6 × هـ د -> 36 = 6 × هـ د -> هـ د = 6 سم." },
+      { id: 32, subject: "math", topic: "حساب المثلثات • تبسيط المتطابقات", q: "أبسط صورة للمقدار: جا (90° - θ) × قا θ تساوي:", opts: ["ظا θ", "1", "جا²θ", "جتا²θ"], correct: 1, exp: "جا (90° - θ) = جتا θ (لأن 90° تغير التاء في الربع الأول). وقا θ = 1 ÷ جتا θ. إذن جتا θ × (1 ÷ جتا θ) = 1." },
+      { id: 33, subject: "math", topic: "الجبر • تكوين المعادلة", q: "المعادلة التربيعية التي جذراها (2 + 3ت) و (2 - 3ت) هي:", opts: ["س² - 4س + 13 = 0", "س² + 4س + 13 = 0", "س² - 4س - 5 = 0", "س² - 4س + 5 = 0"], correct: 0, exp: "مجموع الجذرين = (2+3ت) + (2-3ت) = 4. حاصل الضرب = 4 - 9ت² = 4 + 9 = 13. المعادلة: س² - 4س + 13 = 0." },
+      { id: 34, subject: "math", topic: "الهندسة • إقليدس والبرهان", q: "في المثلث أ ب جـ القائم الزاوية في أ، رُسم أ د عمودي على ب جـ. إذا كان ب د = 4 سم، د جـ = 9 سم، فإن طول أ د يساوي:", opts: ["6 سم", "6.5 سم", "36 سم", "5 سم"], correct: 0, exp: "من نتيجة إقليدس: (أ د)² = د ب × د جـ = 4 × 9 = 36 -> أ د = 6 سم." },
+
+      // --- اللغة الفرنسية (12 سؤالاً) ---
+      { id: 35, subject: "french", topic: "Français • الجرامر والنفي", q: "Tu as un stylo rouge ? — Non, je n'ai pas ............ stylo rouge.", opts: ["un", "le", "de", "des"], correct: 2, exp: "تركة النفي: تتحول أداة النكرة (un) عند النفي إلى (de) طالما فعل الجملة ليس (être)." },
+      { id: 36, subject: "french", topic: "Français • فخ فعل être في النفي", q: "C'est une gomme ? — Non, ce n'est pas ............ gomme, c'est un taille-crayon.", opts: ["de", "une", "d'", "des"], correct: 1, exp: "فخ مشهور! لأن فعل الجملة هو (être -> c'est) لا تتحول أداة النكرة عند النفي وتبقى (une) كما هي!" },
+      { id: 37, subject: "french", topic: "Français • الألوان والتأنيث", q: "J'ai une trousse ............ et des cahiers ............ .", opts: ["vert / marron", "verte / marron", "verte / marrons", "verts / marron"], correct: 1, exp: "كلمة trousse مفرد مؤنث فتأخذ (verte)، أما اللون (marron) فلا يُؤنث ولا يُجمع أبداً!" },
+      { id: 38, subject: "french", topic: "Français • الأيام والشهور", q: "En Égypte, la semaine commence ............ samedi.", opts: ["la", "le", "les", "un"], correct: 1, exp: "جميع أيام الأسبوع مذكر وتأخذ أداة المعرفة (le) للدلالة على التكرار والعادة." },
+      { id: 39, subject: "french", topic: "Français • تصريف الأفعال", q: "Mes amis et moi, nous ............ quinze ans.", opts: ["sommes", "avons", "allons", "ont"], correct: 1, exp: "للتعبير عن العمر نستخدم فعل (avoir) وليس (être)، ومع (nous) يكون التصريف (avons)." },
+      { id: 40, subject: "french", topic: "Français • المواقف", q: "Tu demandes à ton ami sa couleur préférée, tu dis :", opts: ["Quel âge as-tu ?", "Quelle couleur préfères-tu ?", "Comment ça va ?", "Où habites-tu ?"], correct: 1, exp: "Quelle couleur préfères-tu ? = ما اللون الذي تفضله؟" },
+      { id: 41, subject: "french", topic: "Français • تقديم الأشخاص", q: "............ mes copains de classe, Sami et Rami.", opts: ["C'est", "Voici", "Il est", "Elle est"], correct: 1, exp: "كلمة (Voici = ها هم) تصلح لتقديم المفرد والجمع على حد سواء، أما C'est فتأتي للمفرد فقط." },
+      { id: 42, subject: "french", topic: "Français • تأنيث الصفات", q: "Martine est une fille ............ .", opts: ["bavard", "ordonné", "timide", "souriant"], correct: 2, exp: "صفة (timide = خجول/خجولة) تنتهي بـ e أصلاً فتصلح للمذكر والمؤنث بدون تغيير." },
+      { id: 43, subject: "french", topic: "Français • أدوات المعرفة", q: "J'aime ............ histoire et ............ géographie.", opts: ["la / la", "l' / la", "le / la", "l' / le"], correct: 1, exp: "كلمة (histoire) تبدأ بحرف h صامت متحرك فتأخذ (l')، وكلمة (géographie) مؤنثة تبدأ بساكن فتأخذ (la)." },
+      { id: 44, subject: "french", topic: "Français • الاستفهام", q: "............ est-ce ? — C'est un sac à dos.", opts: ["Qui", "Qu'est-ce que", "Comment", "Où"], correct: 1, exp: "للسؤال عن غير العاقل (حقيبة ظهر) نستخدم (Qu'est-ce que c'est ? / Qu'est-ce ?)." },
+      { id: 45, subject: "french", topic: "Français • تصريف المجموعة الأولى", q: "Ils ............ le français avec le professeur.", opts: ["parle", "parles", "parlent", "parlons"], correct: 2, exp: "مع الضمير (Ils) نضيف النهاية (-ent) ولا تُنطق: ils parlent." },
+      { id: 46, subject: "french", topic: "Français • مواقف التحية", q: "Pour prendre congé de tes amis (لتوديع أصدقائك), tu dis :", opts: ["Bonjour !", "À plus ! / Au revoir !", "Enchanté !", "Comment tu t'appelles ?"], correct: 1, exp: "À plus ! (إلى اللقاء) و Au revoir ! تُستخدمان للتوديع." },
+
+      // --- اللغة الإنجليزية (14 سؤالاً) ---
+      { id: 47, subject: "english", topic: "English • Past Continuous Trap", q: "While ............ my homework, the lights suddenly went out.", opts: ["was doing", "doing", "did", "I doing"], correct: 1, exp: "تركة مشهورة: بعد (While) إذا لم يُذكر الفاعل مباشرة نستخدم (V-ing) بشرط أن يكون فاعل الجملتين واحداً." },
+      { id: 48, subject: "english", topic: "English • Stative Verbs Trap", q: "When I saw Ali yesterday, he ............ very tired.", opts: ["was seeming", "seemed", "has seemed", "is seeming"], correct: 1, exp: "الفعل (seem = يبدو) من أفعال الحالة التي لا تُستخدم في الأزمنة المستمرة، لذا نختار الماضي البسيط (seemed)." },
+      { id: 49, subject: "english", topic: "English • Present Perfect", q: "I haven't met my cousin Khaled ............ the last summer holiday.", opts: ["for", "since", "ago", "when"], correct: 1, exp: "تحديد بداية الحدث (the last summer holiday) يأخذ (since) وليس (for)." },
+      { id: 50, subject: "english", topic: "English • Articles Trap", q: "My uncle is ............ honest man who always helps the poor.", opts: ["a", "an", "the", "no article"], correct: 1, exp: "حرف h في كلمة (honest) صامت، فتبدأ الكلمة بصوت متحرك وتأخذ (an)." },
+      { id: 51, subject: "english", topic: "English • Uncountable Nouns", q: "The teacher gave us ............ very useful advice before the exam.", opts: ["a", "an", "many", "some"], correct: 3, exp: "كلمة (advice = نصيحة) اسم لا يُعد في الإنجليزية فلا يأخذ (a/an/many) بل يأخذ (some)." },
+      { id: 52, subject: "english", topic: "English • Prepositions Trap", q: "All students are looking forward to ............ high marks this term.", opts: ["get", "getting", "got", "gets"], correct: 1, exp: "التعبير (look forward to) يتبعه دائماً (V-ing) وليس المصدر!" },
+      { id: 53, subject: "english", topic: "English • Vocabulary (rob vs steal)", q: "A masked gang ............ the bank last night and escaped with millions.", opts: ["stole", "robbed", "borrowed", "lent"], correct: 1, exp: "الفعل (rob) يأتي بعده المكان أو الشخص الذي تمت سرقته (robbed the bank)، أما (steal) فيأتي بعدها الشيء المسروق." },
+      { id: 54, subject: "english", topic: "English • Collocations", q: "Scientists are trying hard to ............ research to find a cure for the disease.", opts: ["make", "do", "invent", "give"], correct: 1, exp: "المتلازمة اللفظية الصحيحة هي (do research = يجري بحثاً علمياً)." },
+      { id: 55, subject: "english", topic: "English • Prepositions", q: "Hard work and good planning always lead ............ great success.", opts: ["in", "to", "from", "at"], correct: 1, exp: "lead to = يؤدي إلى (مرادف لـ result in)." },
+      { id: 56, subject: "english", topic: "English • Zero Article", q: "............ education is the key to the progress of any nation.", opts: ["An", "The", "A", "No article"], correct: 3, exp: "الأسماء المعنوية غير المعدودة عند التحدث عنها بصفة عامة لا تأخذ أداة (No article)." },
+      { id: 57, subject: "english", topic: "English • Past Simple vs Present Perfect", q: "Naguib Mahfouz ............ many famous novels before he died in 2006.", opts: ["has written", "wrote", "writes", "was writing"], correct: 1, exp: "الكاتب توفي (حدث انتهى تماماً في الماضي بلا إمكانية للتكرار)؛ إذن نستخدم الماضي البسيط (wrote) وليس المضارع التام!" },
+      { id: 58, subject: "english", topic: "English • Vocabulary", q: "The marketing team launched a ............ campaign to increase sales.", opts: ["promotional", "coordinator", "analysis", "skilled"], correct: 0, exp: "promotional campaign = حملة ترويجية أو دعائية." },
+      { id: 59, subject: "english", topic: "English • Definitions", q: "A ............ is a person who brings different teams together to work smoothly.", opts: ["competitor", "coordinator", "customer", "follower"], correct: 1, exp: "coordinator = منسق." },
+      { id: 60, subject: "english", topic: "English • Word Usage", q: "My parents are always proud ............ my achievements at school.", opts: ["in", "of", "with", "for"], correct: 1, exp: "proud of = فخور بـ." },
+
+      // --- العلوم المتكاملة (10 أسئلة) ---
+      { id: 61, subject: "science", topic: "العلوم المتكاملة • الروابط في الماء", q: "السبب الرئيسي في ارتفاع درجة غليان الماء النقي (100°C) مقارنة بمركب كبريتيد الهيدروجين (H₂S) هو وجود:", opts: ["روابط أيونية بين جزيئات الماء", "روابط هيدروجينية بين جزيئات الماء", "روابط فلزية قوية", "زيادة الكتلة المولية للماء"], correct: 1, exp: "وجود الروابط الهيدروجينية القطبية بين جزيئات الماء يحتاج لطاقة حرارية عالية لكسرها قبل الغليان." },
+      { id: 62, subject: "science", topic: "العلوم المتكاملة • الكثافة الشاذة", q: "عند تبريد عينة من الماء النقي من درجة 10°C إلى درجة 0°C، فإن كثافتها:", opts: ["تزداد باستمرار حتى 0°C", "تقل باستمرار حتى 0°C", "تزداد حتى تصل لأقصى قيمة عند 4°C ثم تقل", "تظل ثابتة لا تتغير"], correct: 2, exp: "شذوذ كثافة الماء: تزداد الكثافة بالتبريد حتى تصل لأقصاها (1 جم/سم³) عند 4°C، ثم يتمدد الماء وتقل كثافته تحت 4°C." },
+      { id: 63, subject: "science", topic: "العلوم المتكاملة • الحرارة النوعية", q: "تتميز المدن الساحلية باعتدال مناخها صيفاً وشتاءً مقارنة بالمدن الصحراوية بسبب:", opts: ["انخفاض كثافة ماء البحر", "ارتفاع الحرارة النوعية للماء", "زيادة ملوحة المحيطات", "نقص الضغط الجوي على السواحل"], correct: 1, exp: "الحرارة النوعية المرتفعة للماء (4180 J/kg.K) تجعله يمتص حرارة الشمس نهاراً ببطء ويفقدها ليلاً ببطء فيلطف الجو." },
+      { id: 64, subject: "science", topic: "العلوم المتكاملة • التكيف الأسموزي", q: "كيف تتغلب أسماك المياه العذبة على مشكلة دخول الماء الزائد إلى أجسامها بالخاصية الأسموزية؟", opts: ["بشرب كميات كبيرة من الماء", "بإخراج كميات كبيرة من البول المخفف عبر الكليتين", "بطرد الأملاح عبر الخياشيم", "بإخراج بول مركز جداً"], correct: 1, exp: "لأن تركيز الأملاح بجسمها أعلى من الماء العذب، يدخلها الماء باستمرار فتتخلص منه الكليتان في صورة بول مخفف." },
+      { id: 65, subject: "science", topic: "العلوم المتكاملة • أسماك البحار", q: "تتميز أسماك المياه المالحة عن أسماك المياه العذبة بأنها:", opts: ["لا تشرب الماء أبداً", "تُخرج بولاً مركزاً وتطرد الأملاح الزائدة عبر الخياشيم", "تركيز الأملاح في خلاياها أعلى من ماء البحر", "تُخرج بولاً مخففاً بكميات ضخمة"], correct: 1, exp: "تفقد أسماك البحار الماء للوسط الأعلى ملوحة، فتعوضه بشرب ماء البحر وطرد الأملاح الزائدة عبر خلايا خاصة في الخياشيم." },
+      { id: 66, subject: "science", topic: "العلوم المتكاملة • ذوبانية الغازات", q: "تزداد ذوبانية غاز الأكسجين (O₂) اللازم لتنفس الكائنات المائية في الماء عند:", opts: ["ارتفاع درجة حرارة الماء", "انخفاض درجة حرارة الماء", "توقف حركة الأمواج", "زيادة التلوث العضوي"], correct: 1, exp: "ذوبانية الغازات في السوائل تتناسب عكسياً مع درجة الحرارة؛ لذا يزداد الأكسجين المذاب في المياه الباردة." },
+      { id: 67, subject: "science", topic: "العلوم المتكاملة • الغلاف الجوي", q: "الطبقة الجوية التي تحدث فيها كافة التقلبات المناخية وتحتوي على 75% من كتلة الغلاف الجوي هي:", opts: ["الستراتوسفير", "التروبوسفير", "الميزوسفير", "الثيرموسفير"], correct: 1, exp: "التروبوسفير هي الطبقة السفلى الملامسة لسطح الأرض وتحدث فيها السحب والأمطار والرياح." },
+      { id: 68, subject: "science", topic: "العلوم المتكاملة • طبقة الأوزون", q: "تتكون طبقة الأوزون (O₃) وتحمي الأرض من الأشعة فوق البنفسجية الضارة في طبقة:", opts: ["التروبوسفير", "الستراتوسفير", "الميزوسفير", "الإكسوسفير"], correct: 1, exp: "تقع طبقة الأوزون في الستراتوسفير على ارتفاع 20 إلى 40 كم تقريباً." },
+      { id: 69, subject: "science", topic: "العلوم المتكاملة • الضغط الجوي", q: "إذا صعد متسلق جبال إلى ارتفاع 3 كم فوق سطح البحر، فإن درجة الحرارة تنخفض بمقدار:", opts: ["6.5°C", "13°C", "19.5°C", "26°C"], correct: 2, exp: "تنخفض درجة الحرارة في التروبوسفير بمعدل 6.5°C لكل 1 كم ارتفاع: 3 × 6.5 = 19.5°C." },
+      { id: 70, subject: "science", topic: "العلوم المتكاملة • الزاوية في جزيء الماء", q: "تبلغ قيمة الزاوية المحصورة بين الرابطتين التساهميتين القطبيتين في جزيء الماء (H₂O):", opts: ["180°", "120°", "104.5°", "90°"], correct: 2, exp: "بسبب زوجي الإلكترونات الحرة على ذرة الأكسجين تنضغط الزاوية لتصبح 104.5°." },
+
+      // --- الفلسفة والمنطق (10 أسئلة) ---
+      { id: 71, subject: "philosophy", topic: "الفلسفة • أساليب التفكير", q: "إرجاع ظاهرة الكسوف والخسوف إلى حركة الأجرام السماوية وحجب ضوء الشمس يمثل أسلوب التفكير:", opts: ["الخرافي", "العلمي", "الفلسفي", "الإبداعي"], correct: 1, exp: "البحث عن العلل القريبة والمباشرة القابلة للملاحظة والقياس يمثل الأسلوب العلمي." },
+      { id: 72, subject: "philosophy", topic: "الفلسفة • أساليب التفكير", q: "تأمل الفيلسوف في أصل الكون والغاية من الوجود الإنساني يمثل أسلوب التفكير:", opts: ["العلمي", "الفلسفي", "الديني", "الخرافي"], correct: 1, exp: "البحث في العلل البعيدة والمبادئ الأولى للوجود الكلي يميز التفكير الفلسفي." },
+      { id: 73, subject: "philosophy", topic: "الفلسفة • أخطاء التفكير", q: "تصديق طالب لخبر تأجيل الامتحانات على مواقع التواصل الاجتماعي دون التأكد من المصدر الرسمي يقع ضمن:", opts: ["التعصب والتطرف", "القابلية للاستهواء", "صعوبة المشكلة", "نقص المعلومات"], correct: 1, exp: "القابلية للاستهواء هي سرعة تصديق ما يقوله الآخرون دون نقد أو تمحيص، وهي مصدر انتشار الشائعات." },
+      { id: 74, subject: "philosophy", topic: "الفلسفة • خصائص التفكير الفلسفي", q: "وقوف الفيلسوف مندهشاً أمام ظاهرة كونية متسائلاً عن سرها دون أن يفقده ذلك وعيه العقلي يسمى:", opts: ["الاستقلال", "الدهشة وإثارة التساؤل", "الدقة المنطقية", "التأمل"], correct: 1, exp: "الدهشة هزة وجدانية تدفع العقل للتساؤل والبحث عن الحقيقة." },
+      { id: 75, subject: "philosophy", topic: "المنطق • الحدود المنطقية", q: "كلمة «مكتبة الإسكندرية» تُعد من حيث الكم حداً منطقياً:", opts: ["كلياً", "جزئياً", "جمعياً", "سالباً"], correct: 1, exp: "مكتبة الإسكندرية تدل على شيء واحد معين بذاته، لذا فهي حد جزئي." },
+      { id: 76, subject: "philosophy", topic: "المنطق • اسم العلم", q: "كلمة «جميلة» عندما تُطلق كاسم لفتاة تُعد حداً جزئياً، أما عندما تُطلق كصفة لكل الأشياء الجميلة فتُعد حداً:", opts: ["جزئياً أيضاً", "كلياً", "جمعياً", "معدولاً"], correct: 1, exp: "كصفة يشترك فيها أفراد كثيرون تُعد حداً كلياً، أما كاسم علم لفتاة بعينها فتُعد حداً جزئياً." },
+      { id: 77, subject: "philosophy", topic: "المنطق • الاستغراق", q: "القضية المنطقية التي تستغرق كلاً من الموضوع والمحمول معاً هي القضية:", opts: ["الكلية الموجبة (ك.م)", "الكلية السالبة (ك.س)", "الجزئية الموجبة (ج.م)", "الجزئية السالبة (ج.س)"], correct: 1, exp: "الكلية السالبة (مثل: كل العرب ليسوا خائنين) تستغرق الموضوع لأنها كلية، وتستغرق المحمول لأنها سالبة." },
+      { id: 78, subject: "philosophy", topic: "المنطق • الاستغراق", q: "في القضية: «بعض الفاكهة ليست ناضجة»، الحدود المستغرقة هي:", opts: ["الموضوع فقط", "المحمول فقط", "الموضوع والمحمول معاً", "لا تستغرق أياً منهما"], correct: 1, exp: "القضية جزئية سالبة (ج.س)؛ الجزئية لا تستغرق الموضوع، والسالبة تستغرق المحمول فقط." },
+      { id: 79, subject: "philosophy", topic: "المنطق • مربع أرسطو", q: "على مربع أرسطو، إذا صدقت القضية «كل الطلاب ناجحون» (ك.م)، فإن حكم القضية «بعض الطلاب ليسوا ناجحين» (ج.س) يكون:", opts: ["صادقة بالضرورة", "كاذبة بالضرورة", "مجهولة", "صادقة أحياناً"], correct: 1, exp: "العلاقة بين (ك.م) و(ج.س) هي علاقة تناقض؛ لا يصدقان معاً ولا يكذبان معاً، فإذا صدقت إحداهما كذبت الأخرى بالضرورة." },
+      { id: 80, subject: "philosophy", topic: "الفلسفة • العوامل الموضوعية", q: "استخدام لفظ «الجبن» في جملة دون تحديد هل المقصود الخوف أم الطعام يمثل خطأ تفكير سببه:", opts: ["تغليب العاطفة", "عدم الدقة في استخدام اللغة", "التعصب", "التسرع في الحكم"], correct: 1, exp: "الألفاظ المشتركة التي تحمل أكثر من معنى تؤدي لعدم الدقة في استخدام اللغة." },
+
+      // --- التاريخ (10 أسئلة) ---
+      { id: 81, subject: "history", topic: "التاريخ • مفهوم الحضارة", q: "يرى المؤرخ «ول ديورانت» أن الحضارة نظام اجتماعي يعين الإنسان على الزيادة من إنتاجه الثقافي، وتبدأ الحضارة عندما ينتهي:", opts: ["النشاط الزراعي", "الاضطراب والقلق ويستقر الأمن", "التبادل التجاري", "بناء الأهرامات"], correct: 1, exp: "ربط ول ديورانت بين الأمن والاستقرار وبين الإبداع الحضاري؛ فإذا تحرر الإنسان من الخوف تطلع للإبداع." },
+      { id: 82, subject: "history", topic: "التاريخ • انتقال الحضارات", q: "بدأت الحضارة الإنسانية في الشرق القديم، ثم انتقلت إلى الغرب المتمثل في حضارتي:", opts: ["مصر والعراق", "اليونان والرومان", "فارس والصين", "الحضارة الإسلامية"], correct: 1, exp: "انتقلت الحضارة من الشرق القديم (مصر والعراق وفارس) إلى الغرب في بلاد اليونان والرومان." },
+      { id: 83, subject: "history", topic: "التاريخ • المصادر الأولية", q: "استخدمت الطبقة المتوسطة والفقيرة في مصر القديمة كسرات الفخار والأحجار في الكتابة والتدريب بسبب ارتفاع أسعار ورق البردي، وتُعرف باسم:", opts: ["النقوش الغائرة", "الاستراكا (الشقافات)", "المسكوكات", "الأساطير"], correct: 1, exp: "الاستراكا هي كسرات الفخار التي استخدمت في تحرير الإيصالات والخطابات والتدريب على الكتابة." },
+      { id: 84, subject: "history", topic: "التاريخ • فخ النقود", q: "أي من المصادر الأولية التالية لا يمكن الاعتماد عليه في دراسة تاريخ مصر الفرعونية؟", opts: ["البرديات الطبية", "النقود والمسكوكات", "حجر باليرمو", "صلاية الملك نعرمر"], correct: 1, exp: "لم تعرف مصر الفرعونية العملة المسكوكة (كان التعامل بالمقايضة)، لذا لا تُعد النقود مصدراً لتاريخ مصر الفرعوني." },
+      { id: 85, subject: "history", topic: "التاريخ • النقوش", q: "يُعد «حجر باليرمو» مصدراً أولياً مهماً لدراسة تاريخ مصر القديمة لأنه يوثق أسماء من حكموا مصر منذ عصر ما قبل الأسرات وحتى:", opts: ["نهاية الدولة الحديثة", "ثالث ملوك الأسرة الخامسة", "عصر الملك مينا فقط", "العصر اليوناني"], correct: 1, exp: "حجر باليرمو لوحة كبيرة من الديوريت الأسود سُجلت عليها أسماء ملوك مصر حتى ثالث ملوك الأسرة الخامسة وأهم أحداثهم." },
+      { id: 86, subject: "history", topic: "التاريخ • المصادر الثانوية", q: "تُعد كتابات الفلاسفة مثل «أرسطو» وكتابات الشعراء مثل «هوميروس» ضمن:", opts: ["المصادر الأولية", "المصادر الثانوية (المراجع)", "الآثار الثابتة", "البرديات"], correct: 1, exp: "المراجع تشمل المؤلفات التي كُتبت بعد مرور سنوات طويلة على الحدث وتشمل كتابات الفلاسفة والشعراء والأساطير." },
+      { id: 87, subject: "history", topic: "التاريخ • العصور التاريخية", q: "تميزت «العصور الوسطى» في أوروبا بسيطرة الكنيسة الكاثوليكية وانتشار نظام الإقطاع، بينما ازدهرت في الشرق:", opts: ["الإمبراطورية الرومانية", "الحضارة العربية الإسلامية", "الثورة الصناعية", "الكشوف الجغرافية"], correct: 1, exp: "بينما عاشت أوروبا عصور تخلف وجهل في العصور الوسطى، أضاءت الحضارة العربية الإسلامية العالم من الصين للأندلس." },
+      { id: 88, subject: "history", topic: "التاريخ • العصور الحديثة", q: "بدأت العصور الحديثة بظهور النهضة الأوروبية ثم الثورة الصناعية وحركة الكشوف الجغرافية، وهو ما أدى إلى ظهور:", opts: ["نظام الإقطاع", "حركة الاستعمار الأوروبي", "سقوط روما", "اكتشاف الزراعة"], correct: 1, exp: "أدت الثورة الصناعية والكشوف الجغرافية إلى تنافس الدول الأوروبية على استعمار الشعوب للبحث عن المواد الخام والأسواق." },
+      { id: 89, subject: "history", topic: "التاريخ • عوامل قيام الحضارة", q: "تعلّم المصري القديم من نهر النيل قيماً اجتماعية مهمة ساعدت في بناء الحضارة، أهمها:", opts: ["العزلة والانغلاق", "الوحدة والتضامن والتكافل", "التنافس العسكري", "الاعتماد على الصيد فقط"], correct: 1, exp: "فيضان النيل وحّد جهود المصريين لإقامة الجسور وحفظ المياه، فعلمهم الوحدة والتضامن والتكافل والتواصل." },
+      { id: 90, subject: "history", topic: "التاريخ • أهمية دراسة التاريخ", q: "دراسة سيرة القادة والمصلحين عبر العصور تحقق هدفاً مهماً من أهداف دراسة التاريخ هو:", opts: ["التعصب للماضي", "إبراز القدوة الصالحة", "تجاهل الحاضر", "تحقيق المكاسب المادية"], correct: 1, exp: "إبراز القدوة الصالحة في الشخصيات التاريخية ليقتدي بها الإنسان في حاضره ومستقبله." }
+    ];
+
+    // ==================== 4. إدارة الحالة والتخزين المحلي (localStorage) ====================
+    const STORAGE_KEY = "youssef_sec1_master_v1";
+    let state = {
+      activeTab: "home",
+      selectedDay: "sat",
+      completedTasks: {},     // { taskId: true }
+      answers: {},            // { qId: selectedOptionIndex }
+      bookmarks: {},          // { qId: true }
+      reciteMode: false,
+      reviewSubject: "all",
+      reviewSubtopic: "all",
+      quizSubject: "all",
+      randomChallengeIds: null,
+      alarmTime: "20:30",
+      alarmEnabled: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+    }
+
+    // ==================== 5. التبديل بين التبويبات الرئيسية ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      ["home", "review", "quiz", "report"].forEach(t => {
+        const viewEl = document.getElementById("view-" + t);
+        const btnEl = document.getElementById("nav-" + t);
+        if (t === tabName) {
+          viewEl.classList.remove("hidden");
+          btnEl.classList.add("bg-blue-700", "text-white", "shadow-xs");
+          btnEl.classList.remove("text-slate-700");
+        } else {
+          viewEl.classList.add("hidden");
+          btnEl.classList.remove("bg-blue-700", "text-white", "shadow-xs");
+          btnEl.classList.add("text-slate-700");
+        }
+      });
+
+      if (tabName === "home") renderHome();
+      if (tabName === "review") renderReviewView();
+      if (tabName === "quiz") renderQuizView();
+      if (tabName === "report") renderReportView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 6. الشاشة الرئيسية وجدول الدروس والتنبيه الذكي ====================
+    function renderHome() {
+      updateOverallStats();
+      renderSmartAlert();
+      renderDaysTabs();
+      renderDayScheduleContent();
+      renderExtraQuickCards();
+
+      const alarmInput = document.getElementById("alarm-time-input");
+      if (alarmInput && state.alarmTime) alarmInput.value = state.alarmTime;
+      updateAlarmStatusUI();
+    }
+
+    function updateOverallStats() {
+      const totalTasks = weeklySchedule.reduce((acc, d) => acc + d.tasks.length, 0);
+      const doneTasks = Object.keys(state.completedTasks).filter(k => state.completedTasks[k]).length;
+      const totalQ = quizData.length;
+      const solvedQ = Object.keys(state.answers).length;
+      let correctQ = 0;
+      quizData.forEach(q => {
+        if (state.answers[q.id] === q.correct) correctQ++;
+      });
+
+      const xp = (doneTasks * 25) + (correctQ * 15);
+      document.getElementById("xp-badge").textContent = `⚡ ${xp} XP`;
+
+      const pct = Math.round(((doneTasks + solvedQ) / (totalTasks + totalQ)) * 100);
+      document.getElementById("overall-percent").textContent = `${pct}%`;
+      document.getElementById("overall-bar").style.width = `${pct}%`;
+    }
+
+    function renderSmartAlert() {
+      const dayMap = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+      const now = new Date();
+      const todayKey = dayMap[now.getDay()];
+      const tomorrowKey = dayMap[(now.getDay() + 1) % 7];
+
+      const todayObj = weeklySchedule.find(d => d.dayKey === todayKey) || weeklySchedule[0];
+      const tomorrowObj = weeklySchedule.find(d => d.dayKey === tomorrowKey) || weeklySchedule[1];
+
+      const hour = now.getHours();
+      const labelEl = document.getElementById("smart-day-label");
+      const textEl = document.getElementById("smart-alert-text");
+
+      if (hour >= 20 || hour < 6) {
+        labelEl.textContent = `استعداداً ليوم ${tomorrowObj.dayName}`;
+        const lessonsStr = tomorrowObj.lessons.map(l => `${l.subject} (${l.time})`).join(" + ");
+        textEl.textContent = `دروس بكرة (${tomorrowObj.dayName}): ${lessonsStr}. ابدأ الآن بمراجعة قواعدهم وحل 10 أسئلة تريكات لتسبق الحصة!`;
+      } else {
+        labelEl.textContent = `جدول اليوم (${todayObj.dayName})`;
+        const lessonsStr = todayObj.lessons.map(l => `${l.subject} (${l.time})`).join(" + ");
+        textEl.textContent = `دروسك النهاردة: ${lessonsStr}. راجع ملخصات اليوم في 10 دقائق قبل النزول!`;
+      }
+    }
+
+    function renderDaysTabs() {
+      const container = document.getElementById("days-tabs");
+      container.innerHTML = weeklySchedule.map(d => {
+        const isSelected = d.dayKey === state.selectedDay;
+        const doneCount = d.tasks.filter(t => state.completedTasks[t.id]).length;
+        return `
+          <button onclick="selectScheduleDay('${d.dayKey}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition active:scale-95 flex items-center gap-1.5 ${
+              isSelected
+                ? "bg-blue-700 text-white border-blue-700 shadow-xs"
+                : "bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-300"
+            }">
+            <span>${d.dayName}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isSelected ? "bg-blue-900 text-blue-100" : "bg-slate-200 text-slate-700"}">
+              ${doneCount}/${d.tasks.length}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectScheduleDay(dayKey) {
+      state.selectedDay = dayKey;
+      saveState();
+      renderDaysTabs();
+      renderDayScheduleContent();
+    }
+
+    function renderDayScheduleContent() {
+      const dayObj = weeklySchedule.find(d => d.dayKey === state.selectedDay) || weeklySchedule[0];
+      const container = document.getElementById("day-schedule-content");
+      const doneCount = dayObj.tasks.filter(t => state.completedTasks[t.id]).length;
+      document.getElementById("day-tasks-counter").textContent = `${doneCount} / ${dayObj.tasks.length} مهام مكتملة`;
+
+      const lessonsHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${dayObj.lessons.map(l => `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-black text-slate-900">${l.subject}</div>
+                <div class="text-xs font-bold text-blue-700 mt-0.5">🕒 ${l.time}</div>
+              </div>
+              <button onclick="jumpToSubject('${l.subjectId}')"
+                class="bg-blue-100 hover:bg-blue-200 text-blue-900 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg transition">
+                راجع الآن ←
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const tasksHtml = `
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-extrabold text-slate-500">قائمة المهام والتنفيذ ليوم ${dayObj.dayName} (اضغط لإتمام المهمة):</div>
+          ${dayObj.tasks.map(t => {
+            const checked = !!state.completedTasks[t.id];
+            return `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border-2 transition ${
+                checked ? "bg-green-50 border-green-400 text-green-950" : "bg-white border-slate-200 hover:border-blue-300"
+              }">
+                <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                  <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTask('${t.id}')"
+                    class="mt-1 w-4 h-4 accent-green-600 rounded cursor-pointer shrink-0" />
+                  <span class="text-xs sm:text-sm font-bold ${checked ? "line-through opacity-80" : "text-slate-800"}">
+                    ${t.text}
+                  </span>
+                </label>
+                <button onclick="jumpToQuiz('${t.targetSub}')"
+                  class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shrink-0">
+                  🎯 حل تريكات
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      container.innerHTML = lessonsHtml + tasksHtml;
+    }
+
+    function toggleTask(taskId) {
+      state.completedTasks[taskId] = !state.completedTasks[taskId];
+      saveState();
+      renderDaysTabs();
+      renderDayScheduleContent();
+      updateOverallStats();
+    }
+
+    function renderExtraQuickCards() {
+      const container = document.getElementById("extra-quick-cards");
+      container.innerHTML = subjectsMeta.map(s => {
+        const subQuestions = quizData.filter(q => q.subject === s.id);
+        const solvedSub = subQuestions.filter(q => state.answers[q.id] !== undefined).length;
+        return `
+          <div class="bg-slate-50 hover:bg-blue-50/60 border border-slate-200 rounded-xl p-3 flex flex-col justify-between gap-2.5 transition">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${s.icon}</span>
+                <span class="text-sm font-black text-slate-900">${s.name}</span>
+              </div>
+              <span class="text-[11px] font-extrabold bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-full">
+                حللت ${solvedSub}/${subQuestions.length}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="jumpToSubject('${s.id}')"
+                class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-extrabold py-1.5 rounded-lg transition">
+                📖 ملخص القواعد
+              </button>
+              <button onclick="jumpToQuiz('${s.id}')"
+                class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold py-1.5 rounded-lg transition">
+                🎯 بنك الأسئلة
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToSubject(subjectId) {
+      state.reviewSubject = subjectId || "all";
+      state.reviewSubtopic = "all";
+      switchTab("review");
+    }
+
+    function jumpToQuiz(subjectId) {
+      state.randomChallengeIds = null;
+      state.quizSubject = subjectId || "all";
+      switchTab("quiz");
+    }
+
+    // ==================== 7. نظام التنبيه اليومي والصوت المدمج ====================
+    function saveDailyAlarm() {
+      const val = document.getElementById("alarm-time-input").value;
+      if (!val) return;
+      state.alarmTime = val;
+      state.alarmEnabled = true;
+      saveState();
+      playBeepSound();
+      updateAlarmStatusUI();
+
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+    }
+
+    function updateAlarmStatusUI() {
+      const msgEl = document.getElementById("alarm-status-msg");
+      if (state.alarmEnabled) {
+        msgEl.classList.remove("hidden");
+        msgEl.textContent = `✅ المنبه اليومي مضبوط على الساعة (${state.alarmTime}) — تذكير: اضبط منبه هاتفك الأساسي على نفس الموعد لضمان التنبيه حتى والهاتف مغلق!`;
+      } else {
+        msgEl.classList.add("hidden");
+      }
+    }
+
+    function playBeepSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    setInterval(() => {
+      if (!state.alarmEnabled) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      if (`${hh}:${mm}` === state.alarmTime && now.getSeconds() === 0) {
+        playBeepSound();
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("⏰ موعد مذاكرة التفوق يا يوسف!", {
+            body: "حان الآن موعد مراجعة قواعد الدرس وحل أسئلة التريكات!"
+          });
+        }
+      }
+    }, 1000);
+
+    // ==================== 8. قسم المراجعة المركزة والقواعد + وضع التسميع ====================
+    function renderReviewView() {
+      renderReviewSubjectPills();
+      renderReviewSubtopicPills();
+      updateReciteUI();
+      renderReviewContent();
+    }
+
+    function renderReviewSubjectPills() {
+      const container = document.getElementById("review-subject-pills");
+      const allBtn = `
+        <button onclick="setReviewSubject('all')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition ${
+            state.reviewSubject === "all"
+              ? "bg-blue-700 text-white border-blue-700"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300"
+          }">
+          كل المواد
+        </button>
+      `;
+      const subBtns = subjectsMeta.map(s => `
+        <button onclick="setReviewSubject('${s.id}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition ${
+            state.reviewSubject === s.id
+              ? "bg-blue-700 text-white border-blue-700"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300"
+          }">
+          ${s.icon} ${s.name}
+        </button>
+      `).join("");
+      container.innerHTML = allBtn + subBtns;
+    }
+
+    function setReviewSubject(subId) {
+      state.reviewSubject = subId;
+      state.reviewSubtopic = "all";
+      saveState();
+      renderReviewView();
+    }
+
+    function renderReviewSubtopicPills() {
+      const container = document.getElementById("review-subtopic-pills");
+      const filteredBySub = state.reviewSubject === "all"
+        ? reviewCardsData
+        : reviewCardsData.filter(c => c.subject === state.reviewSubject);
+
+      const subtopics = [...new Set(filteredBySub.map(c => c.subtopic))];
+      if (subtopics.length <= 1) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const allPill = `
+        <button onclick="setReviewSubtopic('all')"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap border transition ${
+            state.reviewSubtopic === "all"
+              ? "bg-indigo-600 text-white border-indigo-600"
+              : "bg-indigo-50 text-indigo-900 border-indigo-200"
+          }">
+          جميع الفروع
+        </button>
+      `;
+      const pills = subtopics.map(st => `
+        <button onclick="setReviewSubtopic('${st}')"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap border transition ${
+            state.reviewSubtopic === st
+              ? "bg-indigo-600 text-white border-indigo-600"
+              : "bg-indigo-50 text-indigo-900 border-indigo-200"
+          }">
+          ${st}
+        </button>
+      `).join("");
+      container.innerHTML = allPill + pills;
+    }
+
+    function setReviewSubtopic(st) {
+      state.reviewSubtopic = st;
+      saveState();
+      renderReviewSubtopicPills();
+      renderReviewContent();
+    }
+
+    function toggleReciteMode() {
+      state.reciteMode = !state.reciteMode;
+      saveState();
+      updateReciteUI();
+      renderReviewContent();
+    }
+
+    function updateReciteUI() {
+      const btn = document.getElementById("btn-recite");
+      const label = document.getElementById("recite-label");
+      const icon = document.getElementById("recite-icon");
+      const banner = document.getElementById("recite-banner");
+
+      if (state.reciteMode) {
+        btn.classList.remove("bg-amber-100", "text-amber-950");
+        btn.classList.add("bg-amber-600", "text-white");
+        icon.textContent = "👁️";
+        label.textContent = "إيقاف وضع التسميع (إظهار الكل)";
+        banner.classList.remove("hidden");
+      } else {
+        btn.classList.add("bg-amber-100", "text-amber-950");
+        btn.classList.remove("bg-amber-600", "text-white");
+        icon.textContent = "🙈";
+        label.textContent = "وضع التسميع (إخفاء القواعد والمعاني)";
+        banner.classList.add("hidden");
+      }
+    }
+
+    function revealAllReview() {
+      document.querySelectorAll(".recite-blur").forEach(el => el.classList.add("revealed"));
+    }
+
+    function renderReviewContent() {
+      const container = document.getElementById("review-cards-container");
+      const query = (document.getElementById("review-search").value || "").trim().toLowerCase();
+
+      const filtered = reviewCardsData.filter(c => {
+        if (state.reviewSubject !== "all" && c.subject !== state.reviewSubject) return false;
+        if (state.reviewSubtopic !== "all" && c.subtopic !== state.reviewSubtopic) return false;
+        if (query) {
+          const blob = JSON.stringify(c).toLowerCase();
+          if (!blob.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 font-bold border border-slate-200">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      const blurClass = state.reciteMode ? "recite-blur" : "";
+
+      container.innerHTML = filtered.map(c => {
+        const subMeta = subjectsMeta.find(s => s.id === c.subject) || { name: "", icon: "📘" };
+        let tableHtml = "";
+        if (c.table) {
+          tableHtml = `
+            <div class="overflow-x-auto mt-3 rounded-xl border border-slate-200">
+              <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    ${c.table.headers.map(h => `<th class="p-2.5 font-extrabold border-l border-slate-700">${h}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${c.table.rows.map((r, idx) => `
+                    <tr class="${idx % 2 === 0 ? "bg-white" : "bg-slate-50"} border-t border-slate-200">
+                      ${r.map((cell, cIdx) => `
+                        <td class="p-2.5 font-bold border-l border-slate-200 ${cIdx > 0 ? blurClass : "text-slate-900"}" onclick="this.classList.toggle('revealed')">
+                          ${cell}
+                        </td>
+                      `).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        let pointsHtml = "";
+        if (c.points) {
+          pointsHtml = `
+            <ul class="mt-3 space-y-2">
+              ${c.points.map(pt => `
+                <li class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-slate-800 leading-relaxed ${blurClass}"
+                    onclick="this.classList.toggle('revealed')">
+                  🔹 ${pt}
+                </li>
+              `).join("")}
+            </ul>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="bg-blue-100 text-blue-900 text-xs font-extrabold px-2.5 py-0.5 rounded-lg">
+                  ${subMeta.icon} ${subMeta.name} • ${c.subtopic}
+                </span>
+                <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">
+                  ${c.badge}
+                </span>
+              </div>
+              <button onclick="jumpToQuiz('${c.subject}')"
+                class="text-xs font-extrabold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                🎯 تدرب على أسئلتها ←
+              </button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-black text-slate-900">${c.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 font-semibold leading-relaxed">${c.summary}</p>
+
+            ${tableHtml}
+            ${pointsHtml}
+
+            <div class="mt-3 bg-emerald-50 border-r-4 border-emerald-600 rounded-xl p-3 text-xs sm:text-sm font-extrabold text-emerald-950 ${blurClass}"
+                 onclick="this.classList.toggle('revealed')">
+              💡 <strong>سر التفوق والامتحان:</strong> ${c.secret}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== 9. بنك الأسئلة والتريكات (التصحيح الفوري بالألوان الدقيقة) ====================
+    function renderQuizView() {
+      updateQuizCounters();
+      renderQuizSubjectPills();
+      renderQuizQuestions();
+    }
+
+    function updateQuizCounters() {
+      const total = quizData.length;
+      const solved = Object.keys(state.answers).length;
+      let correct = 0;
+      let wrong = 0;
+
+      quizData.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.correct) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById("q-stat-solved").textContent = `تم الحل: ${solved} / ${total}`;
+      document.getElementById("q-stat-correct").textContent = `صحيح: ${correct}`;
+      document.getElementById("q-stat-wrong").textContent = `خطأ: ${wrong}`;
+    }
+
+    function renderQuizSubjectPills() {
+      const container = document.getElementById("quiz-subject-pills");
+      const pills = [
+        { id: "all", name: "الكل (90 سؤالاً)", icon: "📚" },
+        { id: "bookmarked", name: "⭐ المحفوظة", icon: "" },
+        { id: "wrong", name: "❌ الأخطاء فقط", icon: "" },
+        ...subjectsMeta
+      ];
+
+      container.innerHTML = pills.map(p => {
+        const active = !state.randomChallengeIds && state.quizSubject === p.id;
+        return `
+          <button onclick="setQuizFilter('${p.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition ${
+              active
+                ? "bg-blue-700 text-white border-blue-700"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300"
+            }">
+            ${p.icon} ${p.name}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setQuizFilter(filterId) {
+      state.randomChallengeIds = null;
+      state.quizSubject = filterId;
+      saveState();
+      renderQuizView();
+    }
+
+    function startRandomChallenge() {
+      const shuffled = [...quizData].sort(() => Math.random() - 0.5).slice(0, 15).map(q => q.id);
+      state.randomChallengeIds = shuffled;
+      saveState();
+      renderQuizView();
+    }
+
+    function renderQuizQuestions() {
+      const container = document.getElementById("quiz-questions-container");
+      let list = quizData;
+
+      if (state.randomChallengeIds) {
+        list = state.randomChallengeIds.map(id => quizData.find(q => q.id === id)).filter(Boolean);
+      } else if (state.quizSubject === "bookmarked") {
+        list = quizData.filter(q => state.bookmarks[q.id]);
+      } else if (state.quizSubject === "wrong") {
+        list = quizData.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct);
+      } else if (state.quizSubject !== "all") {
+        list = quizData.filter(q => q.subject === state.quizSubject);
+      }
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
+            <div class="text-2xl">✨</div>
+            <div class="text-base font-extrabold text-slate-800">لا توجد أسئلة في هذا التصنيف حالياً!</div>
+            <button onclick="setQuizFilter('all')" class="bg-blue-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl">عرض جميع الأسئلة</button>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = ["أ", "ب", "ج", "د"];
+      const challengeBanner = state.randomChallengeIds ? `
+        <div class="bg-indigo-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-extrabold">⚡ وضع التحدي العشوائي السريع (15 سؤالاً متنوعاً من كل المواد)</span>
+          <button onclick="setQuizFilter('all')" class="bg-white/20 hover:bg-white/30 text-xs font-extrabold px-3 py-1 rounded-lg">إنهاء التحدي</button>
+        </div>
+      ` : "";
+
+      container.innerHTML = challengeBanner + list.map((q, index) => {
+        const userChoice = state.answers[q.id];
+        const isAnswered = userChoice !== undefined;
+        const isBookmarked = !!state.bookmarks[q.id];
+        const isLtr = q.subject === "english" || q.subject === "french";
+
+        const optionsHtml = q.opts.map((optText, optIdx) => {
+          let cls = "bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-800";
+          if (isAnswered) {
+            if (optIdx === userChoice && userChoice === q.correct) {
+              cls = "opt-green"; // الأخضر: صح
+            } else if (optIdx === userChoice && userChoice !== q.correct) {
+              cls = "opt-red";   // الأحمر: خطأ
+            } else if (optIdx === q.correct && userChoice !== q.correct) {
+              cls = "opt-blue";  // الأزرق: توضيح الإجابة الصحيحة
+            } else {
+              cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-75";
+            }
+          }
+
+          return `
+            <button onclick="selectOption(${q.id}, ${optIdx})"
+              class="w-full text-right p-3 rounded-xl border-2 font-bold text-xs sm:text-sm flex items-center gap-3 transition active:scale-[0.99] ${cls}">
+              <span class="opt-letter w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-black text-xs flex items-center justify-center shrink-0">
+                ${letters[optIdx]}
+              </span>
+              <span dir="auto" class="flex-1 ${isLtr ? "ltr-font text-left" : "text-right"}">${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        const expHtml = isAnswered ? `
+          <div class="mt-3 p-3 rounded-xl border-r-4 ${
+            userChoice === q.correct
+              ? "bg-green-50 border-green-600 text-green-950"
+              : "bg-blue-50 border-blue-600 text-blue-950"
+          } text-xs sm:text-sm font-bold leading-relaxed">
+            ${userChoice === q.correct ? "✅ <strong>ممتاز يا يوسف!</strong> " : "💡 <strong>شرح التركة والقاعدة:</strong> "}
+            ${q.exp}
+          </div>
+        ` : "";
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="bg-slate-900 text-white text-xs font-black px-2.5 py-1 rounded-lg">س ${q.id}</span>
+                <span class="bg-blue-50 text-blue-900 border border-blue-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">
+                  ${q.topic}
+                </span>
+              </div>
+              <button onclick="toggleBookmark(${q.id})"
+                class="text-xs font-extrabold px-2.5 py-1 rounded-lg border transition ${
+                  isBookmarked
+                    ? "bg-amber-100 border-amber-400 text-amber-900"
+                    : "bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-800"
+                }">
+                ${isBookmarked ? "⭐ محفوظ" : "☆ احفظ"}
+              </button>
+            </div>
+
+            <p dir="auto" class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed ${isLtr ? "ltr-font text-left" : "text-right"}">
+              ${q.q}
+            </p>
+
+            <div class="space-y-2">${optionsHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return; // منع تغيير الإجابة بعد التصحيح الفوري
+      state.answers[qId] = optIdx;
+      saveState();
+      updateQuizCounters();
+      renderQuizQuestions();
+      updateOverallStats();
+    }
+
+    function toggleBookmark(qId) {
+      state.bookmarks[qId] = !state.bookmarks[qId];
+      saveState();
+      renderQuizQuestions();
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      state.answers = {};
+      saveState();
+      closeResetModal();
+      renderQuizView();
+      updateOverallStats();
+    }
+
+    // ==================== 10. التقرير النهائي ونقاط الضعف ====================
+    function renderReportView() {
+      const container = document.getElementById("report-content");
+      const totalQ = quizData.length;
+      const solvedQ = Object.keys(state.answers).length;
+      let correctQ = 0;
+      const wrongList = [];
+
+      quizData.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.correct) {
+            correctQ++;
+          } else {
+            wrongList.push(q);
+          }
+        }
+      });
+
+      const accuracy = solvedQ > 0 ? Math.round((correctQ / solvedQ) * 100) : 0;
+
+      const subjectsAnalysisHtml = subjectsMeta.map(s => {
+        const sQs = quizData.filter(q => q.subject === s.id);
+        const sSolved = sQs.filter(q => state.answers[q.id] !== undefined);
+        const sCorrect = sQs.filter(q => state.answers[q.id] === q.correct);
+        const sPct = sSolved.length > 0 ? Math.round((sCorrect.length / sSolved.length) * 100) : 0;
+
+        let statusBadge = `<span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">لم يبدأ بعد</span>`;
+        if (sSolved.length > 0) {
+          if (sPct >= 80) statusBadge = `<span class="text-[11px] font-extrabold bg-green-100 text-green-900 px-2 py-0.5 rounded">مستوى ممتاز (${sPct}%)</span>`;
+          else if (sPct >= 60) statusBadge = `<span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">جيد ويحتاج تركيز (${sPct}%)</span>`;
+          else statusBadge = `<span class="text-[11px] font-extrabold bg-red-100 text-red-900 px-2 py-0.5 rounded">نقطة ضعف — راجع القواعد (${sPct}%)</span>`;
+        }
+
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-slate-900">${s.icon} ${s.name}</span>
+              ${statusBadge}
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>حللت: ${sSolved.length} من ${sQs.length}</span>
+              <span>صحيح: ${sCorrect.length} | خطأ: ${sSolved.length - sCorrect.length}</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-full" style="width: ${sPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const wrongHtml = wrongList.length === 0
+        ? `<div class="bg-green-50 border border-green-300 text-green-900 rounded-xl p-4 text-xs sm:text-sm font-extrabold text-center">🎉 لا توجد أخطاء مسجلة حالياً! استمر في حل المزيد من الأسئلة لاكتشاف أي ثغرات.</div>`
+        : wrongList.map(q => `
+            <div class="bg-red-50/60 border border-red-200 rounded-xl p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-red-900">س ${q.id} • ${q.topic}</span>
+                <button onclick="retrySingleQuestion(${q.id})" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+                  🔄 أعد حل السؤال
+                </button>
+              </div>
+              <p dir="auto" class="text-xs sm:text-sm font-extrabold text-slate-900">${q.q}</p>
+              <p class="text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 rounded-lg p-2">
+                ✅ الإجابة الصحيحة: <strong>${q.opts[q.correct]}</strong> — ${q.exp}
+              </p>
+            </div>
+          `).join("");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">📊 تقرير الأداء الشامل للطالب: يوسف</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-bold text-slate-500">الأسئلة المحلولة</div>
+              <div class="text-xl font-black text-slate-900 mt-1">${solvedQ} / ${totalQ}</div>
+            </div>
+            <div class="bg-green-50 border border-green-300 rounded-xl p-3">
+              <div class="text-xs font-bold text-green-800">الإجابات الصحيحة</div>
+              <div class="text-xl font-black text-green-900 mt-1">${correctQ}</div>
+            </div>
+            <div class="bg-red-50 border border-red-300 rounded-xl p-3">
+              <div class="text-xs font-bold text-red-800">الأخطاء</div>
+              <div class="text-xl font-black text-red-900 mt-1">${wrongList.length}</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-300 rounded-xl p-3">
+              <div class="text-xs font-bold text-blue-800">نسبة الدقة</div>
+              <div class="text-xl font-black text-blue-900 mt-1">${accuracy}%</div>
+            </div>
+          </div>
+
+          <h3 class="text-base font-black text-slate-900 pt-2">📈 تحليل المستوى حسب كل مادة</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${subjectsAnalysisHtml}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-black text-slate-900">🎯 سجل الأخطاء ونقاط الضعف للمراجعة الفورية (${wrongList.length})</h3>
+          </div>
+          <div class="space-y-3">${wrongHtml}</div>
+        </div>
+      `;
+    }
+
+    function retrySingleQuestion(qId) {
+      delete state.answers[qId];
+      state.randomChallengeIds = [qId];
+      saveState();
+      switchTab("quiz");
+    }
+
+    // ==================== 11. التشغيل الأولي ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      switchTab(state.activeTab || "home");
+    });
+  </script>
+</body>
+</html>
